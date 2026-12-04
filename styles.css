@@ -491,7 +491,7 @@ body{animation:bodyIn .3s ease both}
 
 /* ===== proef: fotostrook ===== */
 .strook{background:var(--ant);padding:0 0 34px;overflow:hidden}
-.strook-rij{display:flex;gap:14px;width:max-content;animation:loop 60s linear infinite}
+.strook-rij{display:flex;gap:14px;width:max-content;animation:loop 60s linear infinite;will-change:transform}
 .strook:hover .strook-rij{animation-play-state:paused}
 .strook figure{margin:0;position:relative;height:clamp(200px,24vw,300px);border-radius:10px;overflow:hidden;flex:none}
 .strook img{height:100%;width:auto;object-fit:cover;display:block}
@@ -499,7 +499,8 @@ body{animation:bodyIn .3s ease both}
 @media (prefers-reduced-motion:reduce){.strook-rij{animation:none}}
 
 /* ===== proef: tekst-animaties ===== */
-.op{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.22,1,.36,1),transform .9s cubic-bezier(.22,1,.36,1)}
+.op{opacity:0;transform:translateY(18px);transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .6s cubic-bezier(.22,1,.36,1)}
+@media(max-width:640px){.op{transform:translateY(10px);transition-duration:.45s,.45s}}
 .op.zicht{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){.op{opacity:1;transform:none}}
 
@@ -785,8 +786,8 @@ body.kaart-pagina{min-height:100svh;background:#242220;color:var(--zand)}
 .vak-klik:hover .pijl{transform:translateX(5px)}
 
 /* werkgebied: tekst en radar op een lijn, radar groter */
-.wg-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:center}
-.wg-grid .kaart-licht{margin:clamp(-20px,-2vw,-8px) 0}
+.wg-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(28px,5vw,70px);align-items:center}
+.wg-grid .kaart-licht{max-width:480px;justify-self:center;margin:0}
 @media(max-width:900px){.wg-grid{grid-template-columns:minmax(0,1fr)}.wg-grid .kaart-licht{max-width:520px;margin:0 auto}}
 
 /* feitenbalk als drie stats */
@@ -864,10 +865,15 @@ body.kaart-pagina{min-height:100svh;background:#242220;color:var(--zand)}
 /* ===== weetjes-lampje ===== */
 .lampje{position:fixed;left:18px;bottom:64px;z-index:45;opacity:0;transform:translateY(16px);transition:opacity .5s cubic-bezier(.22,1,.36,1),transform .5s cubic-bezier(.22,1,.36,1);pointer-events:none}
 .lampje.toon{opacity:1;transform:none;pointer-events:auto}
-.lamp-knop{width:54px;height:54px;border-radius:50%;border:1px solid var(--lijn-d);background:var(--ant);color:var(--goud);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 30px -12px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.lamp-knop{width:54px;height:54px;border-radius:50%;border:1px solid var(--goud-d);background:var(--goud);color:var(--ant);display:grid;place-items:center;cursor:pointer;box-shadow:0 12px 30px -12px rgba(0,0,0,.5);transition:transform .35s cubic-bezier(.22,1,.36,1)}
+.lampje.toon .lamp-knop{animation:lampPuls 2.2s cubic-bezier(.22,1,.36,1) .5s 3}
+@keyframes lampPuls{0%{box-shadow:0 12px 30px -12px rgba(0,0,0,.5),0 0 0 0 rgba(212,168,44,.55)}100%{box-shadow:0 12px 30px -12px rgba(0,0,0,.5),0 0 0 20px rgba(212,168,44,0)}}
+.lamp-chip{position:absolute;left:64px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--ant);color:var(--zand);font:500 12px/1 'DM Mono',monospace;letter-spacing:.6px;padding:9px 13px;border-radius:999px;border:1px solid var(--lijn-d);box-shadow:0 10px 24px -12px rgba(0,0,0,.45);opacity:0;transition:opacity .5s .9s;pointer-events:none}
+.lampje.toon .lamp-chip{opacity:1}
+.lampje.chip-weg .lamp-chip{opacity:0;transition:opacity .4s}
 .lamp-knop:hover{transform:translateY(-2px)}
 .lamp-knop svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.lampje.open .lamp-knop svg{fill:rgba(212,168,44,.25)}
+.lampje.open .lamp-knop svg{fill:rgba(44,42,40,.18)}
 .lamp-kaart{position:absolute;left:0;bottom:64px;width:min(320px,calc(100vw - 36px));background:var(--ant);color:var(--zand);border:1px solid var(--lijn-d);border-radius:16px;padding:18px 18px 16px;box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
 .lamp-label{display:inline-block;font:500 11px/1 'DM Mono',monospace;letter-spacing:1.4px;text-transform:uppercase;color:var(--goud);margin-bottom:10px}
 .lamp-tekst{font-size:14.5px;line-height:1.55;color:var(--tekst-l);margin-bottom:14px}
@@ -878,7 +884,7 @@ body.kaart-pagina{min-height:100svh;background:#242220;color:var(--zand)}
 .lamp-x{position:absolute;right:10px;top:8px;border:0;background:none;color:#8F887D;font-size:20px;cursor:pointer;line-height:1}
 .lamp-x:hover{color:var(--zand)}
 @media (max-width:640px){.lampje{left:14px;bottom:58px}}
-@media (prefers-reduced-motion:reduce){.lampje,.lamp-knop{transition:none}}
+@media (prefers-reduced-motion:reduce){.lampje,.lamp-knop{transition:none}.lampje.toon .lamp-knop{animation:none}}
 
 
 .reken-uit .reken-prijs{font:800 clamp(52px,6vw,80px)/1 'Bricolage Grotesque',sans-serif;letter-spacing:-3px;color:var(--zand);margin:8px 0 14px}

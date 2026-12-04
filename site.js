@@ -753,19 +753,53 @@
 (function () {
   var d = document;
   if (!d.body.classList.contains('met-lampje')) return;
-  var WEETJES = [
-    'Sanitairkit heeft zo\u2019n 24 uur nodig om uit te harden. De douche gebruik je dus pas de volgende dag.',
-    'Schimmel onder oude kit komt terug als je eroverheen kit. Daarom haal ik oude kit volledig weg en ontvet ik de naad.',
-    'Kit hoort aan twee kanten te hechten, niet aan drie. Daarom gaat er in een diepe naad eerst rugvulling.',
-    'Siliconenkit is niet overschilderbaar. Waar verf overheen komt, hoort acrylaat of een hybride kit.',
-    'Een badrand kit ik met het bad vol water. Zo scheurt de naad niet als het bad later vol staat.',
-    'Goed aangebrachte sanitairkit gaat bij normaal gebruik en ventilatie 5 tot 10 jaar mee.',
-    'Wist je dat een complete badkamer al gauw 25 tot 30 meter kitnaad heeft? Douchehoek, bad, wastafel, toilet en de vloerranden tellen snel op.'
-  ];
+  var SETS = {
+    kit: [
+      'Sanitairkit heeft zo\u2019n 24 uur nodig om uit te harden. De douche gebruik je dus pas de volgende dag.',
+      'Schimmel onder oude kit komt terug als je eroverheen kit. Daarom haal ik oude kit volledig weg en ontvet ik de naad.',
+      'Kit hoort aan twee kanten te hechten, niet aan drie. Daarom gaat er in een diepe naad eerst rugvulling.',
+      'Siliconenkit is niet overschilderbaar. Waar verf overheen komt, hoort acrylaat of een hybride kit.',
+      'Een badrand kit ik met het bad vol water. Zo scheurt de naad niet als het bad later vol staat.',
+      'Goed aangebrachte sanitairkit gaat bij normaal gebruik en ventilatie 5 tot 10 jaar mee.',
+      'Wist je dat een complete badkamer al gauw 25 tot 30 meter kitnaad heeft? Douchehoek, bad, wastafel, toilet en de vloerranden tellen snel op.'
+    ],
+    speciaal: [
+      'Een brandwerende voeg werkt alleen als systeem: kit, rugvulling en voegdiepte horen bij elkaar. Daarom begint brandwerend kitwerk altijd met een opname.',
+      'Gevel- en dilatatievoegen bewegen het hele jaar door. De voegbreedte bepaalt welke kit erin mag \u2014 te smal of te breed en de voeg scheurt.',
+      'In grootkeukens gelden HACCP-eisen: daar hoort kit die tegen intensieve reiniging, vet en hoge temperaturen kan.',
+      'Zwembadkit moet tegen chloor en constante vochtbelasting kunnen. Gewone sanitairkit laat daar snel los.',
+      'Bij bedrijfsvloeren vangt een elastische voeg de werking van de vloer op. Hard voegsel breekt er juist uit.'
+    ],
+    zakelijk: [
+      'Kitwerk in winkels, horeca en kantoren plan ik in overleg buiten openingstijden. Zo blijft de zaak gewoon open.',
+      'Voor verhuurders: een complete badkamer opnieuw afkitten past vaak precies tussen twee huurders in.',
+      'Degene die de offerte maakt, voert het werk ook uit. E\u00e9n aanspreekpunt, van eerste foto tot oplevering.',
+      'Voor tegelzetters, keukenmonteurs en aannemers kit ik projecten af als vaste afkitpartner \u2014 jij levert op, ik maak het dicht.'
+    ],
+    schilder: [
+      'Siliconenkit is niet overschilderbaar. Daarom zet ik langs plinten en aftimmerwerk overschilderbare acrylaatkit.',
+      'Goed schilderwerk zit in de voorbereiding: schuren, ontvetten en plamuren bepalen het eindresultaat, niet de laatste laag.',
+      'Zacht hout bij een verfblaar is houtrot in wording. Vroeg aanpakken scheelt een heel kozijn.'
+    ],
+    timmer: [
+      'Een valdorpel sluit de kier onder de deur pas echt als hij strak is ingefreesd, niet opgeschroefd.',
+      'Renovatiestrips in het kozijn zijn de snelste tochtwering die er is \u2014 direct merkbaar in comfort.',
+      'Houtrot stopt niet vanzelf. Aangetast hout eruit, verduurzamen en pas daarna afwerken.'
+    ],
+    isolatie: [
+      'Isoleren zonder luchtdichte afwerking kan vocht in de constructie trekken. Daarom hoort bij PIR tegen het dak een nette dampremmende laag.',
+      'Massieve muren isoleer je dampopen, zodat vocht kan blijven drogen en niet opgesloten raakt.',
+      'Isolatie werkt pas als ook de kieren dicht zijn. Daarom combineer ik isoleren met tochtwering en afkitten.'
+    ]
+  };
+  var naam = location.pathname.replace(/^\//, '').replace(/\.html$/, '') || 'index';
+  var KEUZE = { 'index': 'kit', 'kitwerk': 'kit', 'kitter-nijmegen': 'kit', 'kitter-arnhem': 'kit', 'kitter-betuwe': 'kit', 'speciaal-kitwerk': 'speciaal', 'zakelijk': 'zakelijk', 'schilderwerk': 'schilder', 'timmerwerk': 'timmer', 'isolatie': 'isolatie' };
+  var WEETJES = SETS[KEUZE[naam]] || SETS.kit;
   var i = Math.floor(Math.random() * WEETJES.length);
   var el = d.createElement('div');
   el.className = 'lampje';
-  el.innerHTML = '<button class="lamp-knop" type="button" aria-expanded="false" aria-label="Weetje over kitwerk">' +
+  el.innerHTML = '<span class="lamp-chip" aria-hidden="true">Wist je dit?</span>' +
+    '<button class="lamp-knop" type="button" aria-expanded="false" aria-label="Weetje van de vakman">' +
     '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.7.55 1.1 1.2 1.2 2h5.2c.1-.8.5-1.45 1.2-2A6.5 6.5 0 0 0 12 2.5Z"/><path class="voet" d="M9.8 19h4.4M10.6 21.3h2.8"/></svg></button>' +
     '<div class="lamp-kaart" hidden><button class="lamp-x" type="button" aria-label="Sluiten">&times;</button>' +
     '<span class="lamp-label">Weetje</span><p class="lamp-tekst"></p>' +
@@ -779,15 +813,23 @@
     kaart.hidden = !open;
     knop.setAttribute('aria-expanded', open ? 'true' : 'false');
     el.classList.toggle('open', open);
+    el.classList.add('chip-weg');
   }
   knop.addEventListener('click', function () { zet(kaart.hidden); });
   el.querySelector('.lamp-x').addEventListener('click', function () { zet(false); });
   el.querySelector('.lamp-volgende').addEventListener('click', function () { i++; toon(); });
   d.addEventListener('keydown', function (e) { if (e.key === 'Escape') zet(false); });
   d.addEventListener('click', function (e) { if (!el.contains(e.target)) zet(false); });
-  // verschijnt na een stukje scrollen
-  var w = window, rees = false;
-  function stand() { el.classList.toggle('toon', w.scrollY > w.innerHeight * 0.35); rees = false; }
+  // verschijnt na een stukje scrollen; chipje verdwijnt vanzelf
+  var w = window, rees = false, chipTimer = 0;
+  function stand() {
+    var zichtbaar = w.scrollY > w.innerHeight * 0.35;
+    if (zichtbaar && !el.classList.contains('toon') && !chipTimer) {
+      chipTimer = setTimeout(function () { el.classList.add('chip-weg'); }, 9000);
+    }
+    el.classList.toggle('toon', zichtbaar);
+    rees = false;
+  }
   w.addEventListener('scroll', function () { if (!rees) { rees = true; requestAnimationFrame(stand); } }, { passive: true });
   stand();
 })();
