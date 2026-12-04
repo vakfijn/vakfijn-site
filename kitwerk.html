@@ -8,10 +8,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/favicon-180.png">
-<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="favicon-180.png">
+<link rel="stylesheet" href="styles.css">
 <!-- seo -->
 <link rel="canonical" href="https://www.vakfijn-afwerking.nl/kitwerk">
 <meta name="theme-color" content="#2C2A28">
@@ -29,14 +29,16 @@
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Vakfijn","item":"https://www.vakfijn-afwerking.nl/"},{"@type":"ListItem","position":2,"name":"Kitwerk Nijmegen en Arnhem","item":"https://www.vakfijn-afwerking.nl/kitwerk"}]}</script>
 <!-- /seo -->
 </head>
-<body>
+<body class="met-lampje">
 
 <header class="nav">
 <div class="wrap">
-<a class="logo" href="/"><b>VAKFIJN <span class="sub">/ Kitwerk</span></b><i></i><small>Kitwerk · Afwerking</small></a>
+<a class="logo logo-svg" href="/" aria-label="Vakfijn, naar de homepage"><svg viewBox="22 14 566 182" role="img" aria-label="Vakfijn"><text x="28" y="128.1" font-family="'Bricolage Grotesque',sans-serif" font-weight="800" font-size="140" letter-spacing="-2.5" fill="#F5F2EC" style="text-transform:uppercase">VAKFIJN</text><rect x="28" y="166.1" width="554.5" height="2" fill="#F5F2EC" opacity="0.55"/><rect x="28" y="158.1" width="221.8" height="18" fill="#D4A82C"/></svg><small>Kitwerk · Afwerking</small></a>
 <nav class="menu">
 <a class="on" href="/kitwerk">Kitwerk</a>
 <a href="/speciaal-kitwerk">Speciaal kitwerk</a>
+<a href="/plan">Inplannen</a>
+<a href="/contact">Contact</a>
 <a class="btn btn-goud" href="#calc">Richtprijs</a>
 </nav>
 </div>
@@ -46,22 +48,95 @@
 <div class="wrap">
 <div class="txt">
 <h1><span class="label h1k">Kitbedrijf · Nijmegen · Arnhem</span>Kitrand zwart, los of lekkend?<br><span style="color:var(--goud)">Eruit, en opnieuw.</span></h1>
-<p>Badkamer, keuken, vloer en kozijnen. Oude kit volledig eruit, naad ontvet, dan pas nieuwe schimmelwerende kit. 24 maanden garantie op hechting en waterdichtheid. Offerte op foto's, geen opname nodig. Lekkage of douche onbruikbaar? Spoed meestal binnen 3 werkdagen.</p>
+<p>Badkamer, keuken, vloer en kozijnen. Oude kit volledig eruit, naad ontvet, dan pas nieuwe schimmelwerende kit. Offerte op foto's, geen opname nodig.</p>
 <div class="btns">
 <a class="btn btn-goud" href="#calc">Bereken je richtprijs</a>
 <a class="btn btn-lijn btn-wa" href="https://wa.me/31639784959?text=Hallo%2C%20ik%20wil%20graag%20een%20foto-offerte%20voor%20kitwerk.%20Foto%27s%20volgen." target="_blank" rel="noopener">Direct foto's sturen</a>
+<a class="btn btn-lijn" href="/kitcheck">Gratis kitcheck <span class="pijl" aria-hidden="true">→</span></a>
 </div>
 </div>
-<div class="img slides" data-interval="6500" aria-label="Voorbeelden van mijn kitwerk">
-<figure class="on"><img fetchpriority="high" decoding="async" width="1200" height="900" src="/images/kitwerk-wastafel.jpg" alt="Strak afgekit badmeubel met dubbele wastafel"><figcaption>Badmeubel</figcaption></figure>
-<figure><img loading="lazy" decoding="async" width="900" height="1200" src="/images/kitwerk-stortdouche.jpg" alt="Stortdouche gemonteerd en afgekit"><figcaption>Douche</figcaption></figure>
-<figure><img loading="lazy" decoding="async" width="1040" height="1200" src="/images/kitwerk-keuken.jpg" alt="Kitnaad keukenblad tegen spatwand" style="object-position:50% 80%"><figcaption>Keuken</figcaption></figure>
-<figure><img loading="lazy" decoding="async" width="1000" height="1200" src="/images/kitwerk-douche-detail.jpg" alt="Strakke kitnaad in betegelde douchehoek"><figcaption>Douchehoek</figcaption></figure>
+<div class="img slides klein" data-interval="6500" aria-label="Voorbeelden van mijn kitwerk">
+<figure class="on"><img fetchpriority="high" decoding="async" width="1200" height="900" src="images/kitwerk-wastafel.jpg" alt="Strak afgekit badmeubel met dubbele wastafel"><figcaption>Badmeubel</figcaption></figure>
+<figure><img loading="lazy" decoding="async" width="900" height="1200" src="images/kitwerk-stortdouche.jpg" alt="Stortdouche gemonteerd en afgekit"><figcaption>Douche</figcaption></figure>
+<figure><img loading="lazy" decoding="async" width="1040" height="1200" src="images/kitwerk-keuken.jpg" alt="Kitnaad keukenblad tegen spatwand" style="object-position:50% 80%"><figcaption>Keuken</figcaption></figure>
+<figure><img loading="lazy" decoding="async" width="1000" height="1200" src="images/kitwerk-douche-detail.jpg" alt="Strakke kitnaad in betegelde douchehoek"><figcaption>Douchehoek</figcaption></figure>
 </div>
 </div>
 </section>
+<div class="reviewbar"><div class="wrap feitenstat feitenstat-4"><span><svg class="fs-ico fs-groen" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path class="vink" d="M8.6 12l2.4 2.4 4.4-4.9"/></svg><span class="fs-tekst"><b>24 mnd</b><small>garantie op kitwerk</small></span></span><span><svg class="fs-ico fs-flits" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13.5h5L10 22l8-11.5h-5z"/></svg><span class="fs-tekst"><b>Spoed mogelijk</b><small>meestal &lt; 3 werkdagen</small></span></span><span><svg class="fs-ico fs-lijnico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span class="fs-tekst"><b>Binnen 1 werkdag</b><small>een vaste prijs</small></span></span><span><svg class="fs-ico fs-lijnico" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 8h16M5 5h14v15H5z"/><path d="M9 13h2v2H9z"/></svg><span class="fs-tekst"><b>Zelf inplannen</b><small>kies je eigen dagdeel</small></span></span></div></div>
 
-<section class="sec" style="background:var(--zand-d);padding-top:56px;padding-bottom:56px">
+
+
+<section class="sec" id="calc" style="background:var(--zand-d)">
+<div class="wrap">
+<div class="label">Richtprijs</div>
+<div class="head"><h2>Weet binnen 10 seconden waar je aan toe bent.</h2><p>Schuif het aantal meter in. Een richtprijs, geen offerte — de vaste prijs volgt na je foto’s.</p></div>
+<div class="reken" id="rekenhulp-app">
+      <div class="reken-in">
+        <div class="veld-r">
+          <label for="soort">Waar moet gekit worden?</label>
+          <select id="soort" name="soort">
+            <option value="douche of bad">Douche of bad</option>
+            <option value="keuken">Keuken: aanrecht, spatwand</option>
+            <option value="beglazing">Beglazing: kozijnen</option>
+            <option value="stucnaden">Stucnaden en plinten</option>
+            <option value="vloer">Vloernaden: PVC, laminaat, parket, trap</option>
+          </select>
+        </div>
+        <div class="veld-r">
+          <div class="meter-rij">
+            <label for="meters">Aantal strekkende meter</label>
+            <output data-m for="meters">8 m</output>
+          </div>
+          <input type="range" id="meters" name="meters" min="2" max="40" step="1" value="8">
+          <div class="bereik"><span data-min></span><span data-max></span></div>
+          <p class="hint" data-hint></p>
+        </div>
+        <div class="veld-r">
+          <label for="kleur">Kleur kit</label>
+          <select id="kleur" name="kleur">
+            <option value="standaard wit">Wit (standaard)</option>
+            <option value="zilvergrijs">Zilvergrijs (standaard)</option>
+            <option value="transparant">Transparant (standaard)</option>
+            <option value="andere kleur">Andere kleur — op bestelling (kleine meerprijs)</option>
+          </select>
+          <p class="hint">Standaard: wit, zilvergrijs en transparant. Andere kleur op bestelling — <button type="button" class="kleur-link" data-kleurkaart>bekijk de kleurenkaart →</button></p>
+        </div>
+        <div class="veld-r">
+          <span class="lbl">Extra's en bijzonderheden</span>
+          <div class="vinken">
+            <label class="vink"><input type="checkbox" id="oudekit" checked><span>Oude kit eruit</span></label>
+            <label class="vink"><input type="checkbox" id="lastig"><span data-lastig></span></label>
+            <label class="vink"><input type="checkbox" id="breed"><span>Brede naden (meer dan 10 mm)</span></label>
+            <div data-opt="ns"><label class="vink"><input type="checkbox" id="natuursteen"><span>Natuursteen of RVS randen (neutrale kit)</span></label></div>
+            <div data-opt="drain"><label class="vink"><input type="checkbox" id="drain"><span>RVS put meekitten</span><small data-prijs="drainVast"></small></label></div>
+            <div data-opt="goot"><label class="vink"><input type="checkbox" id="goot"><span>Douchegoot opnieuw zetten (epoxy)</span><small data-prijs="gootVast"></small></label></div>
+            <label class="vink"><input type="checkbox" id="spoed"><span>Spoed: start binnen 3 werkdagen</span><small data-prijs="spoedVast"></small></label>
+          </div>
+        </div>
+      </div>
+      <div class="reken-uit">
+        <div>
+          <p class="klein">Richtprijs incl. btw</p>
+          <p class="reken-prijs" data-incl>€ 0</p>
+          <p>Inclusief verwijderen van oude kit, reinigen, materiaal en voorrijkosten. Nieuwbouw? Haal dan het vinkje bij oude kit weg. Losse extra's, zoals een wastafel loshalen en terugzetten, komen er apart bij.</p>
+        </div>
+        <ol class="rstappen" aria-label="Zo werkt het">
+          <li><b>1</b><span>Richtprijs hier online</span></li>
+          <li><b>2</b><span>Stuur 2 foto’s en de meters via WhatsApp</span></li>
+          <li><b>3</b><span>Dezelfde werkdag een vaste prijs op papier</span></li>
+          <li><b>4</b><span>Ik plan je in — spoed meestal binnen 3 werkdagen</span></li>
+        </ol>
+        <div>
+          <a class="btn btn-goud btn-wa" data-wa target="_blank" rel="noopener">Vaste prijs via WhatsApp</a>
+          <a class="btn btn-lijn-d slot-agenda" href="/plan" style="width:100%;justify-content:center;margin-top:10px"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 8h16M5 5h14v15H5z M9 13h2v2H9z"/></svg>Kies zelf een dagdeel</a>
+        </div>
+      </div>
+    </div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:56px;padding-bottom:56px">
 <div class="wrap">
 <div class="label">Waarom kit loslaat</div>
 <h2 style="margin-bottom:32px;max-width:760px">Bijna altijd door wat er vóór het kitten gebeurt.</h2>
@@ -70,267 +145,32 @@
 <div><h3>Zeep, vet en schimmel in de naad</h3><p>Reinigen en ontvetten is het halve werk. Schimmel onder de kit komt anders gewoon terug.</p></div>
 <div><h3>Verkeerde kitsoort</h3><p>Siliconen waar geschilderd moet worden, acrylaat in de douche. Ik kies per naad.</p></div>
 </div>
-<p style="margin-top:28px;font-size:17px;color:var(--ant);font-weight:600">Daarom doe ik het andersom: alles eruit, naad ontvetten, dan pas kitten. Met 24 maanden garantie op hechting en waterdichtheid. Zit je in Nijmegen of Arnhem? Bekijk ook <a href="/kitter-nijmegen">kitter in Nijmegen</a> of <a href="/kitter-arnhem">kitter in Arnhem</a>.</p>
-</div>
-</section>
-
-<section class="sec" id="calc">
-<div class="wrap split">
-<div>
-<div class="label">Richtprijs</div>
-<h2 style="margin-bottom:24px">Weet binnen 10 seconden waar je aan toe bent.</h2>
-<p>Meet de naden die opnieuw gekit moeten worden en schuif het aantal meter in. De richtprijs is inclusief verwijderen van oude kit, reinigen, materiaal en voorrijkosten.</p>
-<p class="small">Dit is een richtprijs, geen offerte. De vaste prijs volgt na je foto's. Losse extra's zoals een wastafel loshalen en terugzetten komen er apart bij.</p>
-<div class="tip weetje weetjes" id="kitweetjes" aria-live="polite">
-<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01"/><path d="M11 12h1v4h1"/></svg>
-<div>
-<b>Weetje</b>
-<div class="wtxt">
-<p class="on">Sanitairkit heeft zo'n 24 uur nodig om uit te harden. De douche gebruik je dus pas de volgende dag.</p>
-<p>Kit hoort aan twee kanten te hechten, niet aan drie. Daarom gaat er in een diepe naad eerst rugvulling, anders scheurt de kit bij beweging.</p>
-<p>Siliconenkit is niet overschilderbaar. Waar verf overheen komt, hoort acrylaat of een hybride kit.</p>
-<p>Schimmel onder oude kit komt terug als je eroverheen kit. Daarom haal ik oude kit volledig weg en ontvet ik de naad.</p>
-</div>
-<div class="wdots"><span class="on"></span><span></span><span></span><span></span></div>
-</div>
-</div>
-<div class="stappenblok">
-<div class="label" style="margin-bottom:4px">Zo werkt het</div>
-<ol class="stappen" aria-label="Zo werkt het, in vier stappen">
-<li><span class="snum">1</span><div><b>Richtprijs hier online</b><small>Schuif je meters in en zie direct waar je aan toe bent.</small></div></li>
-<li><span class="snum">2</span><div><b>Stuur 2 foto's en de meters via WhatsApp</b><small>Een overzicht en een close-up van de naad is genoeg.</small></div></li>
-<li><span class="snum">3</span><div><b>Dezelfde werkdag een vaste prijs</b><small>Op papier, 14 dagen geldig. Geen opname nodig.</small></div></li>
-<li><span class="snum">4</span><div><b>Ik plan je in</b><small>Akkoord per appje is genoeg. Spoed? Meestal binnen 3 werkdagen.</small><a class="btn btn-goud" href="/plan" style="margin-top:10px;align-self:flex-start;display:inline-flex">Plan direct je dagdeel</a></div></li>
-</ol>
-</div>
-</div>
-<div class="calc" id="kitcalc">
-<div class="field">
-<label for="soort">Waar moet gekit worden?</label>
-<select id="soort">
-<option value="douche of bad">Douche of bad</option>
-<option value="keuken">Keuken (aanrecht, spatwand)</option>
-<option value="beglazing">Beglazing (kozijnen)</option>
-<option value="stucnaden">Stucnaden en plinten (acryl)</option>
-<option value="vloer">Vloernaden: PVC, laminaat, parket, trap</option>
-</select>
-</div>
-<div class="field">
-<span class="lbl">Kleur kit</span>
-<label class="chk" data-opt="natuursteen" style="margin:0 0 10px"><input type="checkbox" id="natuursteen"> Natuursteen, betonlook of RVS: neutrale kit, ander palet</label>
-<div class="swatches std" role="radiogroup" aria-label="Kleur kit">
-<label class="sw" data-type="beglazing" title="Wit"><input type="radio" name="kleur" value="wit"><span class="dot" style="background:#F4F3EF"></span><span class="nm">Wit<br><small>beglazingskit</small></span></label>
-<label class="sw" data-type="acryl" title="Wit C01"><input type="radio" name="kleur" value="wit (C01)"><span class="dot" style="background:#F4F3EF"></span><span class="nm">Wit<br><small>C01</small></span></label>
-<label class="sw" data-type="siliconen" title="Wit C01"><input type="radio" name="kleur" value="wit (C01)" checked><span class="dot" style="background:#F4F3EF"></span><span class="nm">Wit<br><small>C01</small></span></label>
-<label class="sw" data-type="siliconen" title="Grijs C02"><input type="radio" name="kleur" value="grijs (C02)"><span class="dot" style="background:#A3A3A0"></span><span class="nm">Grijs<br><small>C02</small></span></label>
-<label class="sw" data-type="siliconen" title="Transparant C00"><input type="radio" name="kleur" value="transparant (C00)"><span class="dot" style="background:#fff;background-image:linear-gradient(45deg,#ddd 25%,transparent 25%,transparent 75%,#ddd 75%),linear-gradient(45deg,#ddd 25%,transparent 25%,transparent 75%,#ddd 75%);background-size:10px 10px;background-position:0 0,5px 5px"></span><span class="nm">Transparant<br><small>C00</small></span></label>
-<label class="sw" data-type="natuursteen" title="Wit C01"><input type="radio" name="kleur" value="wit (C01)"><span class="dot" style="background:#F4F3EF"></span><span class="nm">Wit<br><small>C01</small></span></label>
-<label class="sw" data-type="natuursteen" title="Manhattan C43"><input type="radio" name="kleur" value="manhattan (C43)"><span class="dot" style="background:#A9A7A1"></span><span class="nm">Manhattan<br><small>C43</small></span></label>
-<label class="sw" data-type="natuursteen" title="Transparant C00"><input type="radio" name="kleur" value="transparant (C00)"><span class="dot" style="background:#fff;background-image:linear-gradient(45deg,#ddd 25%,transparent 25%,transparent 75%,#ddd 75%),linear-gradient(45deg,#ddd 25%,transparent 25%,transparent 75%,#ddd 75%);background-size:10px 10px;background-position:0 0,5px 5px"></span><span class="nm">Transparant<br><small>C00</small></span></label>
-<label class="sw" data-type="vloer" title="Wit"><input type="radio" name="kleur" value="wit (C01)"><span class="dot" style="background:#F4F3EF"></span><span class="nm">Wit<br><small>C01</small></span></label>
-<label class="sw" data-type="vloer" title="Transparant grijs C284"><input type="radio" name="kleur" value="transparant grijs (C284)"><span class="dot" style="background:#C5C5C2;background-image:linear-gradient(45deg,#a9a9a6 25%,transparent 25%,transparent 75%,#a9a9a6 75%),linear-gradient(45deg,#a9a9a6 25%,transparent 25%,transparent 75%,#a9a9a6 75%);background-size:10px 10px;background-position:0 0,5px 5px"></span><span class="nm">Transparant grijs<br><small>C284</small></span></label>
-<label class="sw" data-type="vloer" title="Transparant C00"><input type="radio" name="kleur" value="transparant (C00)"><span class="dot" style="background:#fff;background-image:linear-gradient(45deg,#ddd 25%,transparent 25%,transparent 75%,#ddd 75%),linear-gradient(45deg,#ddd 25%,transparent 25%,transparent 75%,#ddd 75%);background-size:10px 10px;background-position:0 0,5px 5px"></span><span class="nm">Transparant<br><small>C00</small></span></label>
-</div>
-<details class="meer" id="meerkleur">
-<summary>Andere kleur kiezen <span class="mono" data-aantal>meerprijs · 81 kleuren</span><span class="gekozen" data-gekozen></span></summary>
-<div class="swatches" role="radiogroup" aria-label="Andere kleuren">
-<label class="sw" data-type="natuursteen" title="Lichtgrijs C38"><input type="radio" name="kleur" value="lichtgrijs (C38)"><span class="dot" style="background:#C9C8C4"></span><span class="nm">Lichtgrijs<br><small>C38</small></span></label>
-<label class="sw" data-type="natuursteen" title="Mat wit C6112"><input type="radio" name="kleur" value="mat wit (C6112)"><span class="dot" style="background:#EDECE8"></span><span class="nm">Mat wit<br><small>C6112</small></span></label>
-<label class="sw" data-type="natuursteen" title="Jasmijn C08"><input type="radio" name="kleur" value="jasmijn (C08)"><span class="dot" style="background:#EDE6D3"></span><span class="nm">Jasmijn<br><small>C08</small></span></label>
-<label class="sw" data-type="natuursteen" title="Pergamon C84"><input type="radio" name="kleur" value="pergamon (C84)"><span class="dot" style="background:#E8E2D2"></span><span class="nm">Pergamon<br><small>C84</small></span></label>
-<label class="sw" data-type="natuursteen" title="Bahamabeige C10"><input type="radio" name="kleur" value="bahamabeige (C10)"><span class="dot" style="background:#D9C9A9"></span><span class="nm">Bahamabeige<br><small>C10</small></span></label>
-<label class="sw" data-type="natuursteen" title="Zandsteenbeige C1110"><input type="radio" name="kleur" value="zandsteenbeige (C1110)"><span class="dot" style="background:#CDBB9A"></span><span class="nm">Zandsteenbeige<br><small>C1110</small></span></label>
-<label class="sw" data-type="natuursteen" title="Roodbeige C82"><input type="radio" name="kleur" value="roodbeige (C82)"><span class="dot" style="background:#C9A98A"></span><span class="nm">Roodbeige<br><small>C82</small></span></label>
-<label class="sw" data-type="natuursteen" title="Bruin C05"><input type="radio" name="kleur" value="bruin (C05)"><span class="dot" style="background:#6B4F3A"></span><span class="nm">Bruin<br><small>C05</small></span></label>
-<label class="sw" data-type="natuursteen" title="Sanitairgrijs C18"><input type="radio" name="kleur" value="sanitairgrijs (C18)"><span class="dot" style="background:#D5D3CE"></span><span class="nm">Sanitairgrijs<br><small>C18</small></span></label>
-<label class="sw" data-type="natuursteen" title="Parelgrijs C80"><input type="radio" name="kleur" value="parelgrijs (C80)"><span class="dot" style="background:#C2C1BC"></span><span class="nm">Parelgrijs<br><small>C80</small></span></label>
-<label class="sw" data-type="natuursteen" title="Nevel C230"><input type="radio" name="kleur" value="nevel (C230)"><span class="dot" style="background:#B9B5AE"></span><span class="nm">Nevel<br><small>C230</small></span></label>
-<label class="sw" data-type="natuursteen" title="Chinchilla C45"><input type="radio" name="kleur" value="chinchilla (C45)"><span class="dot" style="background:#A69B8F"></span><span class="nm">Chinchilla<br><small>C45</small></span></label>
-<label class="sw" data-type="natuursteen" title="Betongrijs C56"><input type="radio" name="kleur" value="betongrijs (C56)"><span class="dot" style="background:#9A9994"></span><span class="nm">Betongrijs<br><small>C56</small></span></label>
-<label class="sw" data-type="natuursteen" title="Voegengrijs C71"><input type="radio" name="kleur" value="voegengrijs (C71)"><span class="dot" style="background:#8C8A86"></span><span class="nm">Voegengrijs<br><small>C71</small></span></label>
-<label class="sw" data-type="natuursteen" title="Flashgrijs C787"><input type="radio" name="kleur" value="flashgrijs (C787)"><span class="dot" style="background:#7F7E7A"></span><span class="nm">Flashgrijs<br><small>C787</small></span></label>
-<label class="sw" data-type="natuursteen" title="Herfstgrijs C1108"><input type="radio" name="kleur" value="herfstgrijs (C1108)"><span class="dot" style="background:#6E6A64"></span><span class="nm">Herfstgrijs<br><small>C1108</small></span></label>
-<label class="sw" data-type="natuursteen" title="Nachtgrijs C1109"><input type="radio" name="kleur" value="nachtgrijs (C1109)"><span class="dot" style="background:#55534F"></span><span class="nm">Nachtgrijs<br><small>C1109</small></span></label>
-<label class="sw" data-type="natuursteen" title="Antracietgrijs C137"><input type="radio" name="kleur" value="antracietgrijs (C137)"><span class="dot" style="background:#4A4A48"></span><span class="nm">Antracietgrijs<br><small>C137</small></span></label>
-<label class="sw" data-type="natuursteen" title="Antraciet C67"><input type="radio" name="kleur" value="antraciet (C67)"><span class="dot" style="background:#3B3B3A"></span><span class="nm">Antraciet<br><small>C67</small></span></label>
-<label class="sw" data-type="natuursteen" title="Mat antraciet C1300"><input type="radio" name="kleur" value="mat antraciet (C1300)"><span class="dot" style="background:#3F3E3C"></span><span class="nm">Mat antraciet<br><small>C1300</small></span></label>
-<label class="sw" data-type="natuursteen" title="Graphite black C1391"><input type="radio" name="kleur" value="graphite black (C1391)"><span class="dot" style="background:#2B2B2B"></span><span class="nm">Graphite black<br><small>C1391</small></span></label>
-<label class="sw" data-type="natuursteen" title="Zwart C04"><input type="radio" name="kleur" value="zwart (C04)"><span class="dot" style="background:#121212"></span><span class="nm">Zwart<br><small>C04</small></span></label>
-<label class="sw" data-type="natuursteen" title="Mat zwart C6114"><input type="radio" name="kleur" value="mat zwart (C6114)"><span class="dot" style="background:#1C1C1C"></span><span class="nm">Mat zwart<br><small>C6114</small></span></label>
-<label class="sw" data-type="natuursteen" title="Edelstaal C197"><input type="radio" name="kleur" value="edelstaal (C197)"><span class="dot" style="background:#9EA2A5"></span><span class="nm">Edelstaal<br><small>C197</small></span></label>
-<label class="sw" data-type="natuursteen" title="Galaxy C4720"><input type="radio" name="kleur" value="galaxy (C4720)"><span class="dot" style="background:#5B5F66"></span><span class="nm">Galaxy<br><small>C4720</small></span></label>
-<label class="sw" data-type="natuursteen" title="Adriablauw C990"><input type="radio" name="kleur" value="adriablauw (C990)"><span class="dot" style="background:#2E4A6B"></span><span class="nm">Adriablauw<br><small>C990</small></span></label>
-<label class="sw" data-type="natuursteen" title="Donkergroen C37"><input type="radio" name="kleur" value="donkergroen (C37)"><span class="dot" style="background:#2F4A3B"></span><span class="nm">Donkergroen<br><small>C37</small></span></label>
-<label class="sw" data-type="vloer" title="Alu C14 · meerprijs"><input type="radio" name="kleur" value="alu (C14)" data-extra="1"><span class="dot" style="background:#A8ABAE"></span><span class="nm">Alu<br><small>C14 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Antraciet C376 · meerprijs"><input type="radio" name="kleur" value="antraciet (C376)" data-extra="1"><span class="dot" style="background:#3A3A39"></span><span class="nm">Antraciet<br><small>C376 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Antracietgrijs C137 · meerprijs"><input type="radio" name="kleur" value="antracietgrijs (C137)" data-extra="1"><span class="dot" style="background:#4A4A48"></span><span class="nm">Antracietgrijs<br><small>C137 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Basaltgrijs C8339 · meerprijs"><input type="radio" name="kleur" value="basaltgrijs (C8339)" data-extra="1"><span class="dot" style="background:#5E5F5C"></span><span class="nm">Basaltgrijs<br><small>C8339 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Betongrijs C6216 · meerprijs"><input type="radio" name="kleur" value="betongrijs (C6216)" data-extra="1"><span class="dot" style="background:#9A9994"></span><span class="nm">Betongrijs<br><small>C6216 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Eiken donker C83 · meerprijs"><input type="radio" name="kleur" value="eiken donker (C83)" data-extra="1"><span class="dot" style="background:#6E4E33"></span><span class="nm">Eiken donker<br><small>C83 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Eiken licht C64 · meerprijs"><input type="radio" name="kleur" value="eiken licht (C64)" data-extra="1"><span class="dot" style="background:#B9956B"></span><span class="nm">Eiken licht<br><small>C64 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Voegwit C69 · meerprijs"><input type="radio" name="kleur" value="voegwit (C69)" data-extra="1"><span class="dot" style="background:#EDEBE6"></span><span class="nm">Voegwit<br><small>C69 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Lichtjasmijn C112 · meerprijs"><input type="radio" name="kleur" value="lichtjasmijn (C112)" data-extra="1"><span class="dot" style="background:#EFE8D6"></span><span class="nm">Lichtjasmijn<br><small>C112 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Linsey grey C433 · meerprijs"><input type="radio" name="kleur" value="linsey grey (C433)" data-extra="1"><span class="dot" style="background:#8F8E89"></span><span class="nm">Linsey grey<br><small>C433 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Manhattan C43 · meerprijs"><input type="radio" name="kleur" value="manhattan (C43)" data-extra="1"><span class="dot" style="background:#A9A7A1"></span><span class="nm">Manhattan<br><small>C43 · +</small></span></label>
-<label class="sw" data-type="vloer" title="RAL 7047 C7047 · meerprijs"><input type="radio" name="kleur" value="ral 7047 (C7047)" data-extra="1"><span class="dot" style="background:#D0D0CC"></span><span class="nm">RAL 7047<br><small>C7047 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Crèmewit RAL 9001 C9001 · meerprijs"><input type="radio" name="kleur" value="crèmewit ral 9001 (C9001)" data-extra="1"><span class="dot" style="background:#EFE6D3"></span><span class="nm">Crèmewit RAL 9001<br><small>C9001 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Sneeuwwit C116 · meerprijs"><input type="radio" name="kleur" value="sneeuwwit (C116)" data-extra="1"><span class="dot" style="background:#FAFAF8"></span><span class="nm">Sneeuwwit<br><small>C116 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Zwart C04 · meerprijs"><input type="radio" name="kleur" value="zwart (C04)" data-extra="1"><span class="dot" style="background:#121212"></span><span class="nm">Zwart<br><small>C04 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Zilvergrijs C94 · meerprijs"><input type="radio" name="kleur" value="zilvergrijs (C94)" data-extra="1"><span class="dot" style="background:#B5B5B0"></span><span class="nm">Zilvergrijs<br><small>C94 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Steengrijs C8337 · meerprijs"><input type="radio" name="kleur" value="steengrijs (C8337)" data-extra="1"><span class="dot" style="background:#7E7D78"></span><span class="nm">Steengrijs<br><small>C8337 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Sanitairgrijs C18 · meerprijs"><input type="radio" name="kleur" value="sanitairgrijs (C18)" data-extra="1"><span class="dot" style="background:#D5D3CE"></span><span class="nm">Sanitairgrijs<br><small>C18 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Transparant peanut C9208 · meerprijs"><input type="radio" name="kleur" value="transparant peanut (C9208)" data-extra="1"><span class="dot" style="background:#D6C2A2"></span><span class="nm">Transparant peanut<br><small>C9208 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Mat antracietgrijs C6831 · meerprijs"><input type="radio" name="kleur" value="mat antracietgrijs (C6831)" data-extra="1"><span class="dot" style="background:#4A4A48"></span><span class="nm">Mat antracietgrijs<br><small>C6831 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Mat basaltgrijs C8340 · meerprijs"><input type="radio" name="kleur" value="mat basaltgrijs (C8340)" data-extra="1"><span class="dot" style="background:#5E5F5C"></span><span class="nm">Mat basaltgrijs<br><small>C8340 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Mat bruin C1416 · meerprijs"><input type="radio" name="kleur" value="mat bruin (C1416)" data-extra="1"><span class="dot" style="background:#6B4F3A"></span><span class="nm">Mat bruin<br><small>C1416 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Mat beuken C7111 · meerprijs"><input type="radio" name="kleur" value="mat beuken (C7111)" data-extra="1"><span class="dot" style="background:#C9A074"></span><span class="nm">Mat beuken<br><small>C7111 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Mat buxy C8725 · meerprijs"><input type="radio" name="kleur" value="mat buxy (C8725)" data-extra="1"><span class="dot" style="background:#8C877D"></span><span class="nm">Mat buxy<br><small>C8725 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Mat eiken C8170 · meerprijs"><input type="radio" name="kleur" value="mat eiken (C8170)" data-extra="1"><span class="dot" style="background:#A98B62"></span><span class="nm">Mat eiken<br><small>C8170 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Mat eiken donker C7104 · meerprijs"><input type="radio" name="kleur" value="mat eiken donker (C7104)" data-extra="1"><span class="dot" style="background:#6E4E33"></span><span class="nm">Mat eiken donker<br><small>C7104 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Mat eiken licht C7105 · meerprijs"><input type="radio" name="kleur" value="mat eiken licht (C7105)" data-extra="1"><span class="dot" style="background:#C4A47A"></span><span class="nm">Mat eiken licht<br><small>C7105 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Mat eiken natuur C8147 · meerprijs"><input type="radio" name="kleur" value="mat eiken natuur (C8147)" data-extra="1"><span class="dot" style="background:#B79A72"></span><span class="nm">Mat eiken natuur<br><small>C8147 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Mat eiken wit C8151 · meerprijs"><input type="radio" name="kleur" value="mat eiken wit (C8151)" data-extra="1"><span class="dot" style="background:#D9CDB8"></span><span class="nm">Mat eiken wit<br><small>C8151 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Mat essen C8134 · meerprijs"><input type="radio" name="kleur" value="mat essen (C8134)" data-extra="1"><span class="dot" style="background:#CDBE9F"></span><span class="nm">Mat essen<br><small>C8134 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Mat lichtbruin C7094 · meerprijs"><input type="radio" name="kleur" value="mat lichtbruin (C7094)" data-extra="1"><span class="dot" style="background:#9C7A58"></span><span class="nm">Mat lichtbruin<br><small>C7094 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Mat lichtjasmijn C8336 · meerprijs"><input type="radio" name="kleur" value="mat lichtjasmijn (C8336)" data-extra="1"><span class="dot" style="background:#EFE8D6"></span><span class="nm">Mat lichtjasmijn<br><small>C8336 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Mat kastanje C7114 · meerprijs"><input type="radio" name="kleur" value="mat kastanje (C7114)" data-extra="1"><span class="dot" style="background:#7B5236"></span><span class="nm">Mat kastanje<br><small>C7114 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Mat linsey grey C6835 · meerprijs"><input type="radio" name="kleur" value="mat linsey grey (C6835)" data-extra="1"><span class="dot" style="background:#8F8E89"></span><span class="nm">Mat linsey grey<br><small>C6835 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Mat manhattan C6874 · meerprijs"><input type="radio" name="kleur" value="mat manhattan (C6874)" data-extra="1"><span class="dot" style="background:#A9A7A1"></span><span class="nm">Mat manhattan<br><small>C6874 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Mat zandsteen C8165 · meerprijs"><input type="radio" name="kleur" value="mat zandsteen (C8165)" data-extra="1"><span class="dot" style="background:#CDBB9A"></span><span class="nm">Mat zandsteen<br><small>C8165 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Mat sanitairgrijs C6834 · meerprijs"><input type="radio" name="kleur" value="mat sanitairgrijs (C6834)" data-extra="1"><span class="dot" style="background:#D5D3CE"></span><span class="nm">Mat sanitairgrijs<br><small>C6834 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Mat sneeuwwit C6832 · meerprijs"><input type="radio" name="kleur" value="mat sneeuwwit (C6832)" data-extra="1"><span class="dot" style="background:#FAFAF8"></span><span class="nm">Mat sneeuwwit<br><small>C6832 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Mat chocobruin C6569 · meerprijs"><input type="radio" name="kleur" value="mat chocobruin (C6569)" data-extra="1"><span class="dot" style="background:#4E3528"></span><span class="nm">Mat chocobruin<br><small>C6569 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Mat zwart C7112 · meerprijs"><input type="radio" name="kleur" value="mat zwart (C7112)" data-extra="1"><span class="dot" style="background:#1C1C1C"></span><span class="nm">Mat zwart<br><small>C7112 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Mat zijdegrijs C7110 · meerprijs"><input type="radio" name="kleur" value="mat zijdegrijs (C7110)" data-extra="1"><span class="dot" style="background:#C7C6C1"></span><span class="nm">Mat zijdegrijs<br><small>C7110 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Mat zilvergrijs C6645 · meerprijs"><input type="radio" name="kleur" value="mat zilvergrijs (C6645)" data-extra="1"><span class="dot" style="background:#B5B5B0"></span><span class="nm">Mat zilvergrijs<br><small>C6645 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Mat steengrijs C8338 · meerprijs"><input type="radio" name="kleur" value="mat steengrijs (C8338)" data-extra="1"><span class="dot" style="background:#7E7D78"></span><span class="nm">Mat steengrijs<br><small>C8338 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Mat vintage C8427 · meerprijs"><input type="radio" name="kleur" value="mat vintage (C8427)" data-extra="1"><span class="dot" style="background:#A0917A"></span><span class="nm">Mat vintage<br><small>C8427 · +</small></span></label>
-<label class="sw" data-type="vloer" title="Mat wit C6919 · meerprijs"><input type="radio" name="kleur" value="mat wit (C6919)" data-extra="1"><span class="dot" style="background:#EDECE8"></span><span class="nm">Mat wit<br><small>C6919 · +</small></span></label>
-<label class="sw" data-type="acryl" title="Betongrijs C56 · meerprijs"><input type="radio" name="kleur" value="betongrijs (C56)" data-extra="1"><span class="dot" style="background:#9A9994"></span><span class="nm">Betongrijs<br><small>C56 · +</small></span></label>
-<label class="sw" data-type="acryl" title="Bruin C05 · meerprijs"><input type="radio" name="kleur" value="bruin (C05)" data-extra="1"><span class="dot" style="background:#6B4F3A"></span><span class="nm">Bruin<br><small>C05 · +</small></span></label>
-<label class="sw" data-type="acryl" title="Zwart C04 · meerprijs"><input type="radio" name="kleur" value="zwart (C04)" data-extra="1"><span class="dot" style="background:#121212"></span><span class="nm">Zwart<br><small>C04 · +</small></span></label>
-<label class="sw" data-type="acryl" title="Wit structuur · meerprijs"><input type="radio" name="kleur" value="wit structuur" data-extra="1"><span class="dot" style="background:#F4F3EF;background-image:radial-gradient(#d8d6d0 1px,transparent 1.2px);background-size:5px 5px"></span><span class="nm">Wit structuur<br><small>korrel · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Agaatgrijs C62 · meerprijs"><input type="radio" name="kleur" value="agaatgrijs (C62)" data-extra="1"><span class="dot" style="background:#B9B6B0"></span><span class="nm">Agaatgrijs<br><small>C62 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Oudgrijs C1170 · meerprijs"><input type="radio" name="kleur" value="oudgrijs (C1170)" data-extra="1"><span class="dot" style="background:#8F8C86"></span><span class="nm">Oudgrijs<br><small>C1170 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Oudwit C51 · meerprijs"><input type="radio" name="kleur" value="oudwit (C51)" data-extra="1"><span class="dot" style="background:#F0EBE0"></span><span class="nm">Oudwit<br><small>C51 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Alu C14 · meerprijs"><input type="radio" name="kleur" value="alu (C14)" data-extra="1"><span class="dot" style="background:#A8ABAE"></span><span class="nm">Alu<br><small>C14 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Anemoon C22 · meerprijs"><input type="radio" name="kleur" value="anemoon (C22)" data-extra="1"><span class="dot" style="background:#C9A7B9"></span><span class="nm">Anemoon<br><small>C22 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Antraciet C67 · meerprijs"><input type="radio" name="kleur" value="antraciet (C67)" data-extra="1"><span class="dot" style="background:#3B3B3A"></span><span class="nm">Antraciet<br><small>C67 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Asfaltgrijs C808 · meerprijs"><input type="radio" name="kleur" value="asfaltgrijs (C808)" data-extra="1"><span class="dot" style="background:#4F5052"></span><span class="nm">Asfaltgrijs<br><small>C808 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Bahamabeige C10 · meerprijs"><input type="radio" name="kleur" value="bahamabeige (C10)" data-extra="1"><span class="dot" style="background:#D9C9A9"></span><span class="nm">Bahamabeige<br><small>C10 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Bali C21 · meerprijs"><input type="radio" name="kleur" value="bali (C21)" data-extra="1"><span class="dot" style="background:#C4B49A"></span><span class="nm">Bali<br><small>C21 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Basalt C1105 · meerprijs"><input type="radio" name="kleur" value="basalt (C1105)" data-extra="1"><span class="dot" style="background:#5E5F5C"></span><span class="nm">Basalt<br><small>C1105 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Bermuda C25 · meerprijs"><input type="radio" name="kleur" value="bermuda (C25)" data-extra="1"><span class="dot" style="background:#A9C9C4"></span><span class="nm">Bermuda<br><small>C25 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Betongrijs C56 · meerprijs"><input type="radio" name="kleur" value="betongrijs (C56)" data-extra="1"><span class="dot" style="background:#9A9994"></span><span class="nm">Betongrijs<br><small>C56 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Bleekgrijs C86 · meerprijs"><input type="radio" name="kleur" value="bleekgrijs (C86)" data-extra="1"><span class="dot" style="background:#CFCDC7"></span><span class="nm">Bleekgrijs<br><small>C86 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Bruin C05 · meerprijs"><input type="radio" name="kleur" value="bruin (C05)" data-extra="1"><span class="dot" style="background:#6B4F3A"></span><span class="nm">Bruin<br><small>C05 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Caramel C09 · meerprijs"><input type="radio" name="kleur" value="caramel (C09)" data-extra="1"><span class="dot" style="background:#B98B5A"></span><span class="nm">Caramel<br><small>C09 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Chinchilla C45 · meerprijs"><input type="radio" name="kleur" value="chinchilla (C45)" data-extra="1"><span class="dot" style="background:#A69B8F"></span><span class="nm">Chinchilla<br><small>C45 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Cottovoeg C75 · meerprijs"><input type="radio" name="kleur" value="cottovoeg (C75)" data-extra="1"><span class="dot" style="background:#B5705A"></span><span class="nm">Cottovoeg<br><small>C75 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Crocusblauw C753 · meerprijs"><input type="radio" name="kleur" value="crocusblauw (C753)" data-extra="1"><span class="dot" style="background:#7A86B0"></span><span class="nm">Crocusblauw<br><small>C753 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Curry C19 · meerprijs"><input type="radio" name="kleur" value="curry (C19)" data-extra="1"><span class="dot" style="background:#C8A24A"></span><span class="nm">Curry<br><small>C19 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Distelgrijs C81 · meerprijs"><input type="radio" name="kleur" value="distelgrijs (C81)" data-extra="1"><span class="dot" style="background:#9C9A94"></span><span class="nm">Distelgrijs<br><small>C81 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Fango C6777 · meerprijs"><input type="radio" name="kleur" value="fango (C6777)" data-extra="1"><span class="dot" style="background:#8E8273"></span><span class="nm">Fango<br><small>C6777 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Vuurrood C35 · meerprijs"><input type="radio" name="kleur" value="vuurrood (C35)" data-extra="1"><span class="dot" style="background:#C8322E"></span><span class="nm">Vuurrood<br><small>C35 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Flanelgrijs C72 · meerprijs"><input type="radio" name="kleur" value="flanelgrijs (C72)" data-extra="1"><span class="dot" style="background:#9B9A95"></span><span class="nm">Flanelgrijs<br><small>C72 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Flashgrijs C787 · meerprijs"><input type="radio" name="kleur" value="flashgrijs (C787)" data-extra="1"><span class="dot" style="background:#7F7E7A"></span><span class="nm">Flashgrijs<br><small>C787 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Voegengrijs C71 · meerprijs"><input type="radio" name="kleur" value="voegengrijs (C71)" data-extra="1"><span class="dot" style="background:#8C8A86"></span><span class="nm">Voegengrijs<br><small>C71 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Voegwit C69 · meerprijs"><input type="radio" name="kleur" value="voegwit (C69)" data-extra="1"><span class="dot" style="background:#EDEBE6"></span><span class="nm">Voegwit<br><small>C69 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Lichtgrijs C38 · meerprijs"><input type="radio" name="kleur" value="lichtgrijs (C38)" data-extra="1"><span class="dot" style="background:#C9C8C4"></span><span class="nm">Lichtgrijs<br><small>C38 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Grijs 15 C776 · meerprijs"><input type="radio" name="kleur" value="grijs 15 (C776)" data-extra="1"><span class="dot" style="background:#9A9A97"></span><span class="nm">Grijs 15<br><small>C776 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Grijsrood C1010 · meerprijs"><input type="radio" name="kleur" value="grijsrood (C1010)" data-extra="1"><span class="dot" style="background:#A58A86"></span><span class="nm">Grijsrood<br><small>C1010 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Grijswit C70 · meerprijs"><input type="radio" name="kleur" value="grijswit (C70)" data-extra="1"><span class="dot" style="background:#DDDBD5"></span><span class="nm">Grijswit<br><small>C70 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Lichtgrafiet C1168 · meerprijs"><input type="radio" name="kleur" value="lichtgrafiet (C1168)" data-extra="1"><span class="dot" style="background:#6E6E6C"></span><span class="nm">Lichtgrafiet<br><small>C1168 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Lichtgrijs nr. 21 C501 · meerprijs"><input type="radio" name="kleur" value="lichtgrijs nr. 21 (C501)" data-extra="1"><span class="dot" style="background:#C6C6C2"></span><span class="nm">Lichtgrijs nr. 21<br><small>C501 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Intensiefbruin C7117 · meerprijs"><input type="radio" name="kleur" value="intensiefbruin (C7117)" data-extra="1"><span class="dot" style="background:#4E3222"></span><span class="nm">Intensiefbruin<br><small>C7117 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Jasmijn C08 · meerprijs"><input type="radio" name="kleur" value="jasmijn (C08)" data-extra="1"><span class="dot" style="background:#EDE6D3"></span><span class="nm">Jasmijn<br><small>C08 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Kastanje C1082 · meerprijs"><input type="radio" name="kleur" value="kastanje (C1082)" data-extra="1"><span class="dot" style="background:#7B5236"></span><span class="nm">Kastanje<br><small>C1082 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Amandelbruin C1104 · meerprijs"><input type="radio" name="kleur" value="amandelbruin (C1104)" data-extra="1"><span class="dot" style="background:#9C7E63"></span><span class="nm">Amandelbruin<br><small>C1104 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Manhattan C43 · meerprijs"><input type="radio" name="kleur" value="manhattan (C43)" data-extra="1"><span class="dot" style="background:#A9A7A1"></span><span class="nm">Manhattan<br><small>C43 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Melba C1169 · meerprijs"><input type="radio" name="kleur" value="melba (C1169)" data-extra="1"><span class="dot" style="background:#D8B59A"></span><span class="nm">Melba<br><small>C1169 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Mint C40 · meerprijs"><input type="radio" name="kleur" value="mint (C40)" data-extra="1"><span class="dot" style="background:#BFD6C8"></span><span class="nm">Mint<br><small>C40 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Middenbruin C15 · meerprijs"><input type="radio" name="kleur" value="middenbruin (C15)" data-extra="1"><span class="dot" style="background:#8A6243"></span><span class="nm">Middenbruin<br><small>C15 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Mosgroen C11 · meerprijs"><input type="radio" name="kleur" value="mosgroen (C11)" data-extra="1"><span class="dot" style="background:#5F7A5A"></span><span class="nm">Mosgroen<br><small>C11 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Morgengrijs C961 · meerprijs"><input type="radio" name="kleur" value="morgengrijs (C961)" data-extra="1"><span class="dot" style="background:#B4B6B5"></span><span class="nm">Morgengrijs<br><small>C961 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Natura C55 · meerprijs"><input type="radio" name="kleur" value="natura (C55)" data-extra="1"><span class="dot" style="background:#C7B79B"></span><span class="nm">Natura<br><small>C55 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Nevel C230 · meerprijs"><input type="radio" name="kleur" value="nevel (C230)" data-extra="1"><span class="dot" style="background:#B9B5AE"></span><span class="nm">Nevel<br><small>C230 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Pergamon C84 · meerprijs"><input type="radio" name="kleur" value="pergamon (C84)" data-extra="1"><span class="dot" style="background:#E8E2D2"></span><span class="nm">Pergamon<br><small>C84 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Platinagrijs C52 · meerprijs"><input type="radio" name="kleur" value="platinagrijs (C52)" data-extra="1"><span class="dot" style="background:#8E9093"></span><span class="nm">Platinagrijs<br><small>C52 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Reebruin C07 · meerprijs"><input type="radio" name="kleur" value="reebruin (C07)" data-extra="1"><span class="dot" style="background:#8F6A4E"></span><span class="nm">Reebruin<br><small>C07 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Roodbeige C82 · meerprijs"><input type="radio" name="kleur" value="roodbeige (C82)" data-extra="1"><span class="dot" style="background:#C9A98A"></span><span class="nm">Roodbeige<br><small>C82 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Roodbruin C7116 · meerprijs"><input type="radio" name="kleur" value="roodbruin (C7116)" data-extra="1"><span class="dot" style="background:#7A3F2E"></span><span class="nm">Roodbruin<br><small>C7116 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Robijnrood C59 · meerprijs"><input type="radio" name="kleur" value="robijnrood (C59)" data-extra="1"><span class="dot" style="background:#8F2A3A"></span><span class="nm">Robijnrood<br><small>C59 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Sahara C103 · meerprijs"><input type="radio" name="kleur" value="sahara (C103)" data-extra="1"><span class="dot" style="background:#D1B98E"></span><span class="nm">Sahara<br><small>C103 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Fluweelzwart C5176 · meerprijs"><input type="radio" name="kleur" value="fluweelzwart (C5176)" data-extra="1"><span class="dot" style="background:#1E1E1E"></span><span class="nm">Fluweelzwart<br><small>C5176 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Zandbeige C6672 · meerprijs"><input type="radio" name="kleur" value="zandbeige (C6672)" data-extra="1"><span class="dot" style="background:#D2C1A3"></span><span class="nm">Zandbeige<br><small>C6672 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Zandgrijs 18 C2044 · meerprijs"><input type="radio" name="kleur" value="zandgrijs 18 (C2044)" data-extra="1"><span class="dot" style="background:#B8AE9B"></span><span class="nm">Zandgrijs 18<br><small>C2044 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Sanitairgrijs C18 · meerprijs"><input type="radio" name="kleur" value="sanitairgrijs (C18)" data-extra="1"><span class="dot" style="background:#D5D3CE"></span><span class="nm">Sanitairgrijs<br><small>C18 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Sneeuwwit C116 · meerprijs"><input type="radio" name="kleur" value="sneeuwwit (C116)" data-extra="1"><span class="dot" style="background:#FAFAF8"></span><span class="nm">Sneeuwwit<br><small>C116 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Zwart C04 · meerprijs"><input type="radio" name="kleur" value="zwart (C04)" data-extra="1"><span class="dot" style="background:#121212"></span><span class="nm">Zwart<br><small>C04 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Zijde C6778 · meerprijs"><input type="radio" name="kleur" value="zijde (C6778)" data-extra="1"><span class="dot" style="background:#E3DACB"></span><span class="nm">Zijde<br><small>C6778 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Zijdegrijs C77 · meerprijs"><input type="radio" name="kleur" value="zijdegrijs (C77)" data-extra="1"><span class="dot" style="background:#C7C6C1"></span><span class="nm">Zijdegrijs<br><small>C77 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Zilvergrijs C94 · meerprijs"><input type="radio" name="kleur" value="zilvergrijs (C94)" data-extra="1"><span class="dot" style="background:#B5B5B0"></span><span class="nm">Zilvergrijs<br><small>C94 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Zilvergrijs nr. 17 C910 · meerprijs"><input type="radio" name="kleur" value="zilvergrijs nr. 17 (C910)" data-extra="1"><span class="dot" style="background:#B0B2AE"></span><span class="nm">Zilvergrijs nr. 17<br><small>C910 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Silver effect C510 · meerprijs"><input type="radio" name="kleur" value="silver effect (C510)" data-extra="1"><span class="dot" style="background:#C0C2C4"></span><span class="nm">Silver effect<br><small>C510 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Sorrentoblauw C42 · meerprijs"><input type="radio" name="kleur" value="sorrentoblauw (C42)" data-extra="1"><span class="dot" style="background:#4F6E9A"></span><span class="nm">Sorrentoblauw<br><small>C42 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Steengrijs C79 · meerprijs"><input type="radio" name="kleur" value="steengrijs (C79)" data-extra="1"><span class="dot" style="background:#7E7D78"></span><span class="nm">Steengrijs<br><small>C79 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Strandbeige C1106 · meerprijs"><input type="radio" name="kleur" value="strandbeige (C1106)" data-extra="1"><span class="dot" style="background:#DACBB0"></span><span class="nm">Strandbeige<br><small>C1106 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Tabakbruin C1167 · meerprijs"><input type="radio" name="kleur" value="tabakbruin (C1167)" data-extra="1"><span class="dot" style="background:#6A4C36"></span><span class="nm">Tabakbruin<br><small>C1167 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Titaangrijs C1172 · meerprijs"><input type="radio" name="kleur" value="titaangrijs (C1172)" data-extra="1"><span class="dot" style="background:#6F7275"></span><span class="nm">Titaangrijs<br><small>C1172 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Umbra C60 · meerprijs"><input type="radio" name="kleur" value="umbra (C60)" data-extra="1"><span class="dot" style="background:#5C4B3B"></span><span class="nm">Umbra<br><small>C60 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Vanillebeige C1107 · meerprijs"><input type="radio" name="kleur" value="vanillebeige (C1107)" data-extra="1"><span class="dot" style="background:#E8DCC2"></span><span class="nm">Vanillebeige<br><small>C1107 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Vulkaanzand C6776 · meerprijs"><input type="radio" name="kleur" value="vulkaanzand (C6776)" data-extra="1"><span class="dot" style="background:#7E7569"></span><span class="nm">Vulkaanzand<br><small>C6776 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Cementgrijs 31 C706 · meerprijs"><input type="radio" name="kleur" value="cementgrijs 31 (C706)" data-extra="1"><span class="dot" style="background:#9D9C97"></span><span class="nm">Cementgrijs 31<br><small>C706 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Mat antraciet C8683 · meerprijs"><input type="radio" name="kleur" value="mat antraciet (C8683)" data-extra="1"><span class="dot" style="background:#3F3E3C"></span><span class="nm">Mat antraciet<br><small>C8683 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Mat bahamabeige C8685 · meerprijs"><input type="radio" name="kleur" value="mat bahamabeige (C8685)" data-extra="1"><span class="dot" style="background:#D9C9A9"></span><span class="nm">Mat bahamabeige<br><small>C8685 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Mat caramel C8686 · meerprijs"><input type="radio" name="kleur" value="mat caramel (C8686)" data-extra="1"><span class="dot" style="background:#B98B5A"></span><span class="nm">Mat caramel<br><small>C8686 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Mat grijs C8680 · meerprijs"><input type="radio" name="kleur" value="mat grijs (C8680)" data-extra="1"><span class="dot" style="background:#A3A3A0"></span><span class="nm">Mat grijs<br><small>C8680 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Mat manhattan C8679 · meerprijs"><input type="radio" name="kleur" value="mat manhattan (C8679)" data-extra="1"><span class="dot" style="background:#A9A7A1"></span><span class="nm">Mat manhattan<br><small>C8679 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Mat pergamon C8684 · meerprijs"><input type="radio" name="kleur" value="mat pergamon (C8684)" data-extra="1"><span class="dot" style="background:#E8E2D2"></span><span class="nm">Mat pergamon<br><small>C8684 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Mat sanitairgrijs C8681 · meerprijs"><input type="radio" name="kleur" value="mat sanitairgrijs (C8681)" data-extra="1"><span class="dot" style="background:#D5D3CE"></span><span class="nm">Mat sanitairgrijs<br><small>C8681 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Mat zilvergrijs C8678 · meerprijs"><input type="radio" name="kleur" value="mat zilvergrijs (C8678)" data-extra="1"><span class="dot" style="background:#B5B5B0"></span><span class="nm">Mat zilvergrijs<br><small>C8678 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Mat wit C8687 · meerprijs"><input type="radio" name="kleur" value="mat wit (C8687)" data-extra="1"><span class="dot" style="background:#EDECE8"></span><span class="nm">Mat wit<br><small>C8687 · +</small></span></label>
-<label class="sw" data-type="siliconen" title="Mat cementgrijs 31 C8682 · meerprijs"><input type="radio" name="kleur" value="mat cementgrijs 31 (C8682)" data-extra="1"><span class="dot" style="background:#9D9C97"></span><span class="nm">Mat cementgrijs 31<br><small>C8682 · +</small></span></label>
-</div>
-<div class="mono" style="color:#8E887E;font-size:12px;margin-top:8px">Kleuren op scherm zijn indicatief. Andere kleuren op aanvraag.</div>
-</details>
-</div>
-<div class="opts">
-<label class="chk" data-opt="oudekit"><input type="checkbox" id="oudekit" checked> Renovatie: oude kit eruit en naad schoonmaken (nieuwbouw: uitvinken)</label>
-<label class="chk" data-opt="lastig"><input type="checkbox" id="lastig"> <span data-lastig>Veel hoeken, nissen of krap (douchecabine, ombouw)</span></label>
-<label class="chk" data-opt="primer" hidden><input type="checkbox" id="primer"> Primer op de vloerkant (bij PVC en laminaat nodig voor hechting)</label>
-</div>
-<details class="meer" id="meerextra">
-<summary>Extra's en bijzonderheden <span class="gekozen" data-extras></span></summary>
-<div class="opts" style="padding:4px 14px 12px">
-<label class="chk" data-opt="drain"><input type="checkbox" id="drain"> RVS put meekitten (<span data-prijs="drainVast">+ ca. € 75</span>)</label>
-<label class="chk" data-opt="goot"><input type="checkbox" id="goot"> Douchegoot / drain in 2poxy, 3 jaar garantie (<span data-prijs="gootVast">+ ca. € 205</span>)</label>
-<label class="chk" data-opt="breed"><input type="checkbox" id="breed"> Brede naden, meer dan 10 mm (rugvulling, extra kit en arbeid)</label>
-<label class="chk" data-opt="hybride"><input type="checkbox" id="hybride"> Werkende naden of scheuren: hybride kit, blijft elastisch (meerprijs)</label>
-<label class="chk" data-opt="spoed"><input type="checkbox" id="spoed"> Binnen 3 werkdagen starten (<span data-prijs="spoedVast">+ ca. € 85</span>)</label>
-</div>
-</details>
-<div class="field">
-<div class="top"><label for="meters">Aantal strekkende meter</label><span class="m" data-m>8 m</span></div>
-<input id="meters" type="range" min="4" max="20" step="1" value="8">
-<div class="scale"><span data-min>2 m</span><span data-max>20 m</span></div>
-<div class="hint mono" data-hint>Wastafel of toilet 2–3 m, douchehoek 4–6 m, met douchewand 11–14 m</div>
-</div>
-<div class="result">
-<span class="mono" style="color:var(--tekst-l)">Richtprijs incl. btw</span>
-<span class="price" data-incl>€ —</span>
-<span class="mono" style="color:#8E887E" data-excl></span>
-</div>
-<a class="btn btn-goud btn-wa" data-wa data-nummer="31639784959" href="https://wa.me/31639784959" target="_blank" rel="noopener">Vaste prijs aanvragen via WhatsApp</a>
-<span class="note">Je bericht staat al klaar met deze meters en richtprijs. Alleen nog foto's toevoegen.<br><a href="/plan" style="color:var(--goud);font-weight:600">Of kies direct een vrij dagdeel in de planner →</a></span>
-</div>
+<p style="margin-top:28px;font-size:17px;color:var(--ant);font-weight:600">Daarom doe ik het andersom: alles eruit, naad ontvetten, dan pas kitten. Met 24 maanden garantie.</p>
 </div>
 </section>
 
 <section class="sec" style="background:var(--zand-d)">
 <div class="wrap">
-<details class="praktijk">
-<summary><span><span class="label" style="margin-bottom:6px">Voorbeeld uit de praktijk</span><span class="pk">Douchecabine met veel hoeken, 13,5 meter.</span><span class="ps">Waarom het vinkje 'veel hoeken' € 95 scheelt.</span></span><span class="pplus" aria-hidden="true">+</span></summary>
+<div class="label">Wat ik kit</div>
+<h2 style="margin-bottom:48px">De juiste kit op de juiste plek.</h2>
+<div class="raster r4">
+<article class="vak"><span class="nr">01 · sanitairkit</span><h3>Badkamer en douche</h3><p>Douchebak, bad, wastafel en toilet. Schimmelwerende sanitairkit, waterdicht aangesloten.</p></article>
+<article class="vak"><span class="nr">02 · keukenkit</span><h3>Keuken</h3><p>Aanrecht tegen achterwand, spoelbak en spatwand. Naden waar vocht en vet niet achter komen.</p></article>
+<article class="vak"><span class="nr">03 · beglazingskit</span><h3>Beglazingskit</h3><p>Glas in kozijnen opnieuw afkitten. Voorkomt inwatering en daarmee houtrot in de sponning. Zit er al houtrot onder de kitnaad? Dat herstel ik ook: <a href="/timmerwerk" style="color:var(--ant);font-weight:600">timmerwerk</a>.</p></article>
+<article class="vak"><span class="nr">04 · acrylaat en vloer</span><h3>Plinten, stucnaden en vloeren</h3><p>Overschilderbare acrylaatkit langs plafonds, plinten en kozijnen. Langs PVC, laminaat, parket en trappen een neutrale vloersiliconen, met primer op de vloer zodat hij niet loslaat.</p></article>
+</div>
+<h3 style="font-family:'Bricolage Grotesque',sans-serif;font-size:22px;margin:40px 0 8px">Speciaal kitwerk, op aanvraag</h3>
+<p style="max-width:720px;margin-bottom:0">Brandwerend, gevels, bedrijfsvloeren, grootkeukens en zwembaden. Altijd na een opname of goede foto’s. <a href="/speciaal-kitwerk" style="color:var(--ant);font-weight:600">Bekijk speciaal kitwerk <span class="pijl" aria-hidden="true">→</span></a></p>
+</div>
+</section>
+
+<section class="sec">
+<div class="wrap">
+<div class="label">Voorbeelden uit de praktijk</div>
+<div class="head"><h2>Drie klussen, met de echte bedragen.</h2><p>Zo rekent de calculator — en zo dicht zat de offerte erop.</p></div>
+<div class="gevallen">
+<details class="geval">
+<summary><span class="soort">Voorbeeld uit de praktijk</span><h3>Douchecabine met veel hoeken, 13,5 meter.</h3><span class="gsub">Waarom het vinkje 'veel hoeken' € 95 scheelt.</span><span class="plus" aria-hidden="true">+</span></summary>
 <div class="split" style="align-items:center;padding-top:28px">
 <div>
 <h3 style="font-size:24px;margin-bottom:16px">Een krappe cabine, binnen en buiten langs.</h3>
@@ -388,8 +228,8 @@
 </figure>
 </div>
 </details>
-<details class="praktijk" style="margin-top:16px">
-<summary><span><span class="label" style="margin-bottom:6px">Voorbeeld uit de praktijk · spoed</span><span class="pk">RVS putje opnieuw gekit, binnen 3 werkdagen.</span><span class="ps">Waarom een putje meer is dan vier randjes kit.</span></span><span class="pplus" aria-hidden="true">+</span></summary>
+<details class="geval">
+<summary><span class="soort">Voorbeeld uit de praktijk · spoed</span><h3>RVS putje opnieuw gekit, binnen 3 werkdagen.</h3><span class="gsub">Waarom een putje meer is dan vier randjes kit.</span><span class="plus" aria-hidden="true">+</span></summary>
 <div class="split" style="align-items:center;padding-top:28px">
 <div>
 <h3 style="font-size:24px;margin-bottom:16px">Lekkage rond de put, douche moest snel weer bruikbaar.</h3>
@@ -403,12 +243,12 @@
 <div style="grid-column:1/-1"><dt>Waarom spoed hier kon</dt><dd>Een ochtend werk past tussen andere klussen door. Een hele badkamer niet; daarom geldt de spoedoptie alleen voor kitwerk.</dd></div>
 </dl>
 </div>
-<figure style="margin:0"><img decoding="async" width="900" height="1200" src="/images/kitwerk-putje.jpg" alt="RVS vloerput in antraciete tegels, opnieuw gekit in de tegelkleur en schuin afgestreken" loading="lazy" style="width:100%;height:auto;display:block;border:1px solid var(--lijn-d)"></figure>
+<figure style="margin:0"><img decoding="async" width="900" height="1200" src="images/kitwerk-putje.jpg" alt="RVS vloerput in antraciete tegels, opnieuw gekit in de tegelkleur en schuin afgestreken" loading="lazy" style="width:100%;height:auto;display:block;border:1px solid var(--lijn-d)"></figure>
 </div>
 </details>
 
-<details class="praktijk" style="margin-top:16px">
-<summary><span><span class="label" style="margin-bottom:6px">Voorbeeld uit de praktijk · douche compleet</span><span class="pk">Douche: 10 meter kit, goot en voegherstel.</span><span class="ps">Waarom dit in twee werkmomenten gaat.</span></span><span class="pplus" aria-hidden="true">+</span></summary>
+<details class="geval">
+<summary><span class="soort">Voorbeeld uit de praktijk · douche compleet</span><h3>Douche: 10 meter kit, goot en voegherstel.</h3><span class="gsub">Waarom dit in twee werkmomenten gaat.</span><span class="plus" aria-hidden="true">+</span></summary>
 <div class="split" style="align-items:center;padding-top:28px">
 <div>
 <h3 style="font-size:24px;margin-bottom:16px">Alles rond water in één keer goed.</h3>
@@ -421,24 +261,10 @@
 <div style="grid-column:1/-1"><dt>Waarom twee werkmomenten</dt><dd>Kit hecht niet op verse voegen en epoxy. Wie alles op één dag doet, kit op een natte ondergrond — en dan laat het binnen een jaar weer los.</dd></div>
 </dl>
 </div>
-<figure style="margin:0"><img decoding="async" width="900" height="1200" src="/images/kitwerk-douche-goot.jpg" alt="Betegelde douche met douchegoot na kitvervanging en voegherstel" loading="lazy" style="width:100%;height:auto;display:block;border:1px solid var(--lijn-d)"></figure>
+<figure style="margin:0"><img decoding="async" width="900" height="1200" src="images/kitwerk-douche-goot.jpg" alt="Betegelde douche met douchegoot na kitvervanging en voegherstel" loading="lazy" style="width:100%;height:auto;display:block;border:1px solid var(--lijn-d)"></figure>
 </div>
 </details>
 </div>
-</section>
-
-<section class="sec">
-<div class="wrap">
-<div class="label">Wat ik kit</div>
-<h2 style="margin-bottom:48px">De juiste kit op de juiste plek.</h2>
-<div class="cards">
-<div class="card"><h3>Badkamer en douche</h3><p>Douchebak, bad, wastafel en toilet. Schimmelwerende sanitairkit, waterdicht aangesloten.</p></div>
-<div class="card"><h3>Keuken</h3><p>Aanrecht tegen achterwand, spoelbak en spatwand. Naden waar vocht en vet niet achter komen.</p></div>
-<div class="card"><h3>Beglazingskit</h3><p>Glas in kozijnen opnieuw afkitten. Voorkomt inwatering en daarmee houtrot in de sponning. Zit er al houtrot onder de kitnaad? Dat herstel ik ook: <a href="/timmerwerk" style="color:var(--ant);font-weight:600">timmerwerk</a>.</p></div>
-<div class="card"><h3>Plinten, stucnaden en vloeren</h3><p>Overschilderbare acrylaatkit langs plafonds, plinten en kozijnen. Langs PVC, laminaat, parket en trappen een neutrale vloersiliconen, met primer op de vloer zodat hij niet loslaat.</p></div>
-</div>
-<h3 style="font-family:'Bricolage Grotesque',sans-serif;font-size:22px;margin:40px 0 8px">Speciaal kitwerk, op aanvraag</h3>
-<p style="max-width:720px;margin-bottom:0">Brandwerende voegen, gevel- en dilatatievoegen, bedrijfsvloeren, grootkeukens, zwembaden en hoge temperatuur. Altijd na een opname of goede foto's, omdat product en ondergrond hier het werk bepalen. <a href="/speciaal-kitwerk" style="color:var(--ant);font-weight:600">Bekijk speciaal kitwerk →</a></p>
 </div>
 </section>
 
@@ -446,13 +272,13 @@
 <div class="wrap">
 <div class="head"><h2>Recent kitwerk.</h2></div>
 <div class="gal carrousel" id="galerij">
-<figure tabindex="0"><img decoding="async" width="900" height="1200" src="/images/kitwerk-stortdouche.jpg" alt="Nieuwe stortdouche en thermostaatkraan gemonteerd en afgekit" loading="lazy"><figcaption><span class="gtit">Stortdouche, afgekit<span class="gplus" aria-hidden="true">+</span></span><span class="ginfo">Nieuwe stortdouche en thermostaatkraan gemonteerd en rondom afgekit met sanitairsiliconen. Wand- en vloeraansluitingen in één strakke lijn afgestreken.</span></figcaption></figure>
-<figure tabindex="0"><img decoding="async" width="1200" height="900" src="/images/kitwerk-wastafel.jpg" alt="Badmeubel met bronzen kraan, strak afgekit" loading="lazy"><figcaption><span class="gtit">Badmeubel, bronzen kraan<span class="gplus" aria-hidden="true">+</span></span><span class="ginfo">Kitranden langs blad en wand vervangen, kleur afgestemd op het blad. Oude kit volledig verwijderd en de naad ontvet voor het kitten.</span></figcaption></figure>
-<figure tabindex="0"><img decoding="async" width="900" height="1200" src="/images/kitwerk-douche-goot.jpg" alt="Douche met douchegoot: kit vervangen en voegen hersteld" loading="lazy"><figcaption><span class="gtit">Douche met goot, kit en voegen<span class="gplus" aria-hidden="true">+</span></span><span class="ginfo">Circa 10 meter kit vervangen, de douchegoot opnieuw gezet met epoxykit en beschadigde voegen hersteld. In twee werkmomenten — zie het praktijkvoorbeeld hierboven.</span></figcaption></figure>
-<figure tabindex="0"><img decoding="async" width="1040" height="1200" src="/images/kitwerk-keuken.jpg" alt="Kitnaad keukenblad tegen spatwand" loading="lazy"><figcaption><span class="gtit">Keukenblad tegen spatwand<span class="gplus" aria-hidden="true">+</span></span><span class="ginfo">Aansluiting van aanrechtblad op spatwand: oude kit eruit, nieuwe naad in de kleur van het blad. Hier hoort keukenkit die tegen vet en schoonmaakmiddelen kan.</span></figcaption></figure>
-<figure tabindex="0"><img decoding="async" width="900" height="1200" src="/images/kitwerk-keuken-marmer.jpg" alt="Marmerlook keukenblad met strakke witte kitnaad langs de wand" loading="lazy"><figcaption><span class="gtit">Keukenblad, marmerlook<span class="gplus" aria-hidden="true">+</span></span><span class="ginfo">Lange naad tussen blad en wand, in één keer strak gezet. Wit gekozen bij de wand, zodat het blad de aandacht houdt.</span></figcaption></figure>
-<figure tabindex="0"><img decoding="async" width="900" height="1200" src="/images/kitwerk-oudekit-eruit.jpg" alt="Douchebak met oude kit volledig uitgesneden, kitresten zichtbaar" loading="lazy"><figcaption><span class="gtit">Tijdens het werk: oude kit eruit<span class="gplus" aria-hidden="true">+</span></span><span class="ginfo">Zo ziet de eerste stap eruit: alle oude kit tot op de ondergrond eruit gesneden, daarna reinigen en ontvetten. Hier zit het meeste werk — en daarom hecht de nieuwe kit wél.</span></figcaption></figure>
-<figure tabindex="0"><img decoding="async" width="900" height="1200" src="/images/kitwerk-goot-af.jpg" alt="Douchegoot in antraciete tegels, strak afgekit" loading="lazy"><figcaption><span class="gtit">Douchegoot, opnieuw gezet<span class="gplus" aria-hidden="true">+</span></span><span class="ginfo">Goot rondom afgeplakt, gekit met epoxykit en strak afgetrokken. Epoxy kan tegen staand water en schoonmaakmiddelen; daarom zit er 3 jaar garantie op.</span></figcaption></figure>
+<figure tabindex="0"><img decoding="async" width="900" height="1200" src="images/kitwerk-stortdouche.jpg" alt="Nieuwe stortdouche en thermostaatkraan gemonteerd en afgekit" loading="lazy"><figcaption><span class="gtit">Stortdouche, afgekit<span class="gplus" aria-hidden="true">+</span></span><span class="ginfo">Nieuwe stortdouche en thermostaatkraan gemonteerd en rondom afgekit met sanitairsiliconen. Wand- en vloeraansluitingen in één strakke lijn afgestreken.</span></figcaption></figure>
+<figure tabindex="0"><img decoding="async" width="1200" height="900" src="images/kitwerk-wastafel.jpg" alt="Badmeubel met bronzen kraan, strak afgekit" loading="lazy"><figcaption><span class="gtit">Badmeubel, bronzen kraan<span class="gplus" aria-hidden="true">+</span></span><span class="ginfo">Kitranden langs blad en wand vervangen, kleur afgestemd op het blad. Oude kit volledig verwijderd en de naad ontvet voor het kitten.</span></figcaption></figure>
+<figure tabindex="0"><img decoding="async" width="900" height="1200" src="images/kitwerk-douche-goot.jpg" alt="Douche met douchegoot: kit vervangen en voegen hersteld" loading="lazy"><figcaption><span class="gtit">Douche met goot, kit en voegen<span class="gplus" aria-hidden="true">+</span></span><span class="ginfo">Circa 10 meter kit vervangen, de douchegoot opnieuw gezet met epoxykit en beschadigde voegen hersteld. In twee werkmomenten — zie het praktijkvoorbeeld hierboven.</span></figcaption></figure>
+<figure tabindex="0"><img decoding="async" width="1040" height="1200" src="images/kitwerk-keuken.jpg" alt="Kitnaad keukenblad tegen spatwand" loading="lazy"><figcaption><span class="gtit">Keukenblad tegen spatwand<span class="gplus" aria-hidden="true">+</span></span><span class="ginfo">Aansluiting van aanrechtblad op spatwand: oude kit eruit, nieuwe naad in de kleur van het blad. Hier hoort keukenkit die tegen vet en schoonmaakmiddelen kan.</span></figcaption></figure>
+<figure tabindex="0"><img decoding="async" width="900" height="1200" src="images/kitwerk-keuken-marmer.jpg" alt="Marmerlook keukenblad met strakke witte kitnaad langs de wand" loading="lazy"><figcaption><span class="gtit">Keukenblad, marmerlook<span class="gplus" aria-hidden="true">+</span></span><span class="ginfo">Lange naad tussen blad en wand, in één keer strak gezet. Wit gekozen bij de wand, zodat het blad de aandacht houdt.</span></figcaption></figure>
+<figure tabindex="0"><img decoding="async" width="900" height="1200" src="images/kitwerk-oudekit-eruit.jpg" alt="Douchebak met oude kit volledig uitgesneden, kitresten zichtbaar" loading="lazy"><figcaption><span class="gtit">Tijdens het werk: oude kit eruit<span class="gplus" aria-hidden="true">+</span></span><span class="ginfo">Zo ziet de eerste stap eruit: alle oude kit tot op de ondergrond eruit gesneden, daarna reinigen en ontvetten. Hier zit het meeste werk — en daarom hecht de nieuwe kit wél.</span></figcaption></figure>
+<figure tabindex="0"><img decoding="async" width="900" height="1200" src="images/kitwerk-goot-af.jpg" alt="Douchegoot in antraciete tegels, strak afgekit" loading="lazy"><figcaption><span class="gtit">Douchegoot, opnieuw gezet<span class="gplus" aria-hidden="true">+</span></span><span class="ginfo">Goot rondom afgeplakt, gekit met epoxykit en strak afgetrokken. Epoxy kan tegen staand water en schoonmaakmiddelen; daarom zit er 3 jaar garantie op.</span></figcaption></figure>
 </div>
 <p class="small" style="margin-top:12px;color:var(--grijs)">Tik op een foto voor meer over de klus.</p>
 </div>
@@ -460,20 +286,25 @@
 
 
 
-<section class="band">
+<section class="slot">
 <div class="wrap">
-<div class="txt"><h2>Stuur een paar foto's.<br>Vaste prijs, geen opname.</h2><p>Een overzicht en close-ups van de naden. Offerte 14 dagen geldig.</p></div>
-<div class="acts">
-<a class="btn btn-ant btn-wa" href="https://wa.me/31639784959?text=Hallo%2C%20ik%20wil%20graag%20een%20foto-offerte%20voor%20kitwerk.%20Foto%27s%20volgen." target="_blank" rel="noopener">WhatsApp <span>06 39 78 49 59</span></a>
-<a class="btn btn-lijn-d" href="mailto:info.vakfijn@gmail.com?subject=Foto-offerte%20kitwerk">Liever e-mail <span>info.vakfijn@gmail.com</span></a>
+<div class="slot-fotos" aria-hidden="true">
+<figure style="--r:-5deg"><img src="images/kitwerk-douche-goot.jpg" alt="" loading="lazy"><figcaption>1 · overzicht</figcaption></figure>
+<figure style="--r:4deg"><img src="images/kitwerk-douche-detail.jpg" alt="" loading="lazy"><figcaption>2 · close-up</figcaption></figure>
+</div>
+<h2 class="kop-masker"><span class="regel"><span>Twee foto’s.</span></span> <span class="regel"><span>Vandaag een vaste prijs.</span></span></h2>
+<div class="slot-knoppen slot-op">
+<a class="btn btn-goud btn-wa" href="https://wa.me/31639784959?text=Hallo%2C%20ik%20wil%20graag%20een%20foto-offerte%20voor%20kitwerk.%20Foto%27s%20volgen." target="_blank" rel="noopener">Stuur foto’s via WhatsApp</a>
+<a class="btn btn-lijn-d slot-agenda" href="/plan"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v3M17 3v3M4 8h16M5 5h14v15H5z M9 13h2v2H9z"/></svg>Kies zelf een dagdeel</a>
 </div>
 </div>
+<svg class="slot-naad" viewBox="0 0 1600 20" preserveAspectRatio="none" aria-hidden="true"><path d="M0 12 C 300 4, 600 16, 900 9 S 1400 6, 1600 11"/></svg>
 </section>
 
 <footer>
 <div class="wrap fgrid">
 <div>
-<a class="logo" href="/"><b>VAKFIJN</b><i></i><small>Kitwerk · Afwerking</small></a>
+<a class="logo logo-svg" href="/" aria-label="Vakfijn, naar de homepage"><svg viewBox="22 14 566 182" role="img" aria-label="Vakfijn"><text x="28" y="128.1" font-family="'Bricolage Grotesque',sans-serif" font-weight="800" font-size="140" letter-spacing="-2.5" fill="#F5F2EC" style="text-transform:uppercase">VAKFIJN</text><rect x="28" y="166.1" width="554.5" height="2" fill="#F5F2EC" opacity="0.55"/><rect x="28" y="158.1" width="221.8" height="18" fill="#D4A82C"/></svg><small>Kitwerk · Afwerking</small></a>
 <p>Kitbedrijf voor Nijmegen, Arnhem en de Betuwe.<br>Schilder- en timmerwerk eromheen.</p>
 </div>
 <div>
@@ -487,12 +318,13 @@
 <nav><a href="https://wa.me/31639784959" target="_blank" rel="noopener">06 39 78 49 59</a><a href="mailto:info.vakfijn@gmail.com">info.vakfijn@gmail.com</a><span>Aletta Jacobslaan 10, Elst</span><span class="mono">KvK 92460135 · BTW NL004958296B65 · AVB-verzekerd · VCA</span></nav>
 </div>
 </div>
-<div class="wrap copy mono"><span>© 2026 Vakfijn</span><a href="/faq">Veelgestelde vragen</a><a href="/review">Review achterlaten</a><a href="/algemene-voorwaarden">Algemene voorwaarden</a><a href="/privacyverklaring">Privacyverklaring</a></div>
+<div class="wrap copy mono"><span>© 2026 Vakfijn</span><a href="/faq">Veelgestelde vragen</a><a href="/kitcheck">Gratis kitcheck</a><a href="/review">Review achterlaten</a><a href="/kaart">Digitaal visitekaartje</a><a href="/algemene-voorwaarden">Algemene voorwaarden</a><a href="/privacyverklaring">Privacyverklaring</a></div>
 </footer>
 
 <script type="speculationrules">
 {"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.jpg"}}]},"eagerness":"moderate"}]}
 </script>
-<script src="/site.js"></script>
+<script src="site.js"></script>
+<a class="wa-zwevend" id="waZwevend" href="https://wa.me/31639784959?text=Hallo%2C%20ik%20wil%20graag%20een%20offerte%20van%20Vakfijn.%20Foto%27s%20volgen." aria-label="WhatsApp Vakfijn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 1.9 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.1.1.6-.1 1.1Z"/></svg><span>WhatsApp</span></a>
 </body>
 </html>

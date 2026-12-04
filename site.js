@@ -473,12 +473,41 @@
   update();
 })();
 
-/* galerij: tik voor info */
-document.querySelectorAll('.gal.carrousel figure').forEach(function (f) {
-  function toggle() { f.classList.toggle('open'); }
-  f.addEventListener('click', toggle);
-  f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } });
-});
+/* galerij: klik opent de klus groot, met verhaal en richtprijs-knop */
+(function () {
+  var d = document;
+  var figs = d.querySelectorAll('.gal.carrousel figure');
+  if (!figs.length) return;
+  var m = d.createElement('div');
+  m.className = 'glb';
+  m.innerHTML = '<div class="glb-achter"></div><div class="glb-kaart" role="dialog" aria-label="Klus bekijken">' +
+    '<button class="glb-x" type="button" aria-label="Sluiten">&times;</button>' +
+    '<figure class="glb-foto"><img alt=""></figure>' +
+    '<div class="glb-tekst"><span class="glb-label">Echt werk van Vakfijn</span><h3></h3><p class="glb-verhaal"></p>' +
+    '<p class="glb-slot">Zoiets ook bij jou? Binnen 10 seconden weet je waar je aan toe bent \u2014 en op twee foto\u2019s krijg je dezelfde werkdag een vaste prijs.</p>' +
+    '<div class="glb-acties"><a class="btn btn-goud" href="#calc">Bereken je richtprijs</a>' +
+    '<a class="btn btn-lijn glb-wa" data-wa href="https://wa.me/31639784959?text=' + encodeURIComponent('Hoi Dennis, ik zag jullie werk op de site. Ik heb iets vergelijkbaars \u2014 foto\u2019s volgen.') + '" target="_blank" rel="noopener">Stuur je eigen foto\u2019s</a></div></div>' +
+    '</div>';
+  d.body.appendChild(m);
+  var img = m.querySelector('.glb-foto img'), kop = m.querySelector('.glb-kaart h3'), verhaal = m.querySelector('.glb-verhaal');
+  function dicht() { m.classList.remove('open'); d.body.style.overflow = ''; }
+  m.querySelector('.glb-achter').addEventListener('click', dicht);
+  m.querySelector('.glb-x').addEventListener('click', dicht);
+  m.querySelector('.glb-acties a[href="#calc"]').addEventListener('click', dicht);
+  d.addEventListener('keydown', function (e) { if (e.key === 'Escape') dicht(); });
+  figs.forEach(function (f) {
+    function open_() {
+      var bron = f.querySelector('img');
+      img.src = bron.currentSrc || bron.src; img.alt = bron.alt || '';
+      var t = f.querySelector('.gtit'); var i = f.querySelector('.ginfo');
+      kop.textContent = t ? t.textContent.replace(/\+\s*$/, '').trim() : '';
+      verhaal.textContent = i ? i.textContent.trim() : '';
+      m.classList.add('open'); d.body.style.overflow = 'hidden';
+    }
+    f.addEventListener('click', open_);
+    f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open_(); } });
+  });
+})();
 
 /* WhatsApp-keuzemenu: generieke knoppen krijgen eerst een kort onderwerp-menu */
 (function () {
@@ -527,17 +556,17 @@ document.querySelectorAll('.gal.carrousel figure').forEach(function (f) {
 (function () {
   var bar = document.querySelector('.reviewbar');
   if (!bar) return;
-  fetch('/reviews.json').then(function (r) { return r.json(); }).then(function (j) {
+  fetch('reviews.json').then(function (r) { return r.json(); }).then(function (j) {
     if (!j || !j.score) return;
     var a = bar.querySelector('.feiten3 a');
     if (a) {
-      a.innerHTML = '<span class="sterren" aria-hidden="true">★★★★★</span><b>' + j.score + '</b> op ' + j.bron + '<span class="dot-sep">·</span>' + j.aantal + ' reviews';
+      a.innerHTML = '<span class="fs-ster" aria-hidden="true">★★★★★</span><span class="fs-tekst"><b>' + j.score + '</b><small>op ' + j.bron + ' · ' + j.aantal + ' reviews</small></span>';
     }
-    if (j.quotes && j.quotes.length) {
+    if (j.quotes && j.quotes.length && (a || document.getElementById('reviewplek'))) {
       var q = document.createElement('div');
       q.className = 'reviewquote';
       q.innerHTML = '<span class="q on"></span>';
-      bar.appendChild(q);
+      (document.getElementById('reviewplek') || bar).appendChild(q);
       var el = q.querySelector('.q'), i = 0;
       function toon() {
         el.innerHTML = '“' + j.quotes[i].t + '”<span class="wie">★★★★★ · ' + (j.quotes[i].wie || j.bron) + ' · ' + j.bron + '</span>';
@@ -549,4 +578,293 @@ document.querySelectorAll('.gal.carrousel figure').forEach(function (f) {
       }, 8000);
     }
   }).catch(function () {});
+})();
+
+
+/* proef: tekst-animaties bij scrollen + zwevende WhatsApp-knop */
+(function start() {
+  var d = document, w = window;
+  if (d.readyState === 'loading') { d.addEventListener('DOMContentLoaded', start); return; }
+  var rust = !!(w.matchMedia && w.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (!rust && 'IntersectionObserver' in w) {
+    var els = [].slice.call(d.querySelectorAll('.sec .wrap > *'));
+    els.forEach(function (el) {
+      if (el.closest('.strook')) return;
+      var r = el.getBoundingClientRect();
+      if (r.top < w.innerHeight * 0.85) return; // al in beeld bij laden: niet verstoppen
+      if (r.height > w.innerHeight * 0.7) return; // hoge blokken niet verstoppen
+      el.classList.add('op');
+    });
+    var io = new IntersectionObserver(function (items) {
+      items.forEach(function (it) {
+        if (it.isIntersecting) { it.target.classList.add('zicht'); io.unobserve(it.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0 });
+    d.querySelectorAll('.op').forEach(function (el) { io.observe(el); });
+    setTimeout(function () { d.querySelectorAll('.op:not(.zicht)').forEach(function (el) { var r = el.getBoundingClientRect(); if (r.top < w.innerHeight) el.classList.add('zicht'); }); }, 4000);
+  }
+  var wa = d.getElementById('waZwevend');
+  if (wa) {
+    var rijst = false;
+    function stand() { wa.classList.toggle('toon', w.scrollY > w.innerHeight * 0.6); rijst = false; }
+    w.addEventListener('scroll', function () { if (!rijst) { rijst = true; requestAnimationFrame(stand); } }, { passive: true });
+    stand();
+    if (w.matchMedia('(hover: hover)').matches && !rust) {
+      wa.addEventListener('mousemove', function (e) {
+        var r = wa.getBoundingClientRect();
+        wa.style.setProperty('--mx', ((e.clientX - r.left - r.width / 2) * 0.35).toFixed(1) + 'px');
+        wa.style.setProperty('--my', ((e.clientY - r.top - r.height / 2) * 0.35).toFixed(1) + 'px');
+      });
+      wa.addEventListener('mouseleave', function () { wa.style.setProperty('--mx', '0px'); wa.style.setProperty('--my', '0px'); });
+    }
+  }
+})();
+
+
+/* slot-naad tekent zichzelf bij in beeld komen */
+(function () {
+  var els = document.querySelectorAll('.slot');
+  if (!els.length) return;
+  if (!('IntersectionObserver' in window)) { Array.prototype.forEach.call(els, function (e) { e.classList.add('zicht'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('zicht'); io.unobserve(en.target); } });
+  }, { threshold: 0.3 });
+  Array.prototype.forEach.call(els, function (e) { io.observe(e); });
+})();
+
+
+/* kaart-animatie bij in beeld komen */
+(function () {
+  var els = document.querySelectorAll('.kaart-licht');
+  if (!els.length) return;
+  if (!('IntersectionObserver' in window)) { Array.prototype.forEach.call(els, function (e) { e.classList.add('zicht'); }); return; }
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('zicht'); io.unobserve(en.target); } });
+  }, { threshold: 0.25 });
+  Array.prototype.forEach.call(els, function (e) { io.observe(e); });
+})();
+
+
+/* header: blijft plakken, weg bij omlaag scrollen, terug bij omhoog */
+(function () {
+  var nav = document.querySelector('header.nav');
+  if (!nav) return;
+  var vorige = 0, bezig = false;
+  function stand() {
+    var y = window.scrollY;
+    nav.classList.toggle('vast', y > 40);
+    if (y > 500 && y > vorige + 4) nav.classList.add('weg');
+    if (y < vorige - 4) nav.classList.remove('weg');
+    vorige = y; bezig = false;
+  }
+  window.addEventListener('scroll', function () { if (!bezig) { bezig = true; requestAnimationFrame(stand); } }, { passive: true });
+  stand();
+})();
+
+
+/* overzichtelijke rekenhulp (zelfde tarieven als altijd) */
+(function(){
+  var d = document;
+  var calc = d.getElementById('rekenhulp-app');
+  if (calc) {
+    var T = { voorrijkosten: 65, opslagPct: 10, btw: 0.21, oudeKitPerM: 9, drainVast: 55, drainNieuw: 30, gootVast: 155, gootNieuw: 130, spoedVast: 65, lastigPct: 25, breedPct: 15, breedKokerFactor: 2.5, breedRugPerM: 1,
+      siliconen: { reinigenPerM: 2, kitPerM: [{ tot: 10, prijs: 7 }, { tot: 20, prijs: 4.5 }, { tot: Infinity, prijs: 3.5 }], meterPerKoker: 8, koker: 17.5 },
+      beglazing: { reinigenPerM: 0, oudeKitPerM: [{ tot: 10, prijs: 10 }, { tot: 30, prijs: 8 }, { tot: Infinity, prijs: 7 }], kitPerM: [{ tot: 10, prijs: 5 }, { tot: 20, prijs: 4 }, { tot: Infinity, prijs: 3.5 }], meterPerKoker: 8, koker: 17.5 },
+      acryl: { reinigenPerM: 0, oudeKitPerM: 5, kitPerM: [{ tot: 10, prijs: 5 }, { tot: 25, prijs: 4.5 }, { tot: 60, prijs: 4 }, { tot: Infinity, prijs: 3.5 }], meterPerKoker: 10, koker: 10 },
+      vloer: { reinigenPerM: 0, oudeKitPerM: 5, kitPerM: [{ tot: 10, prijs: 6 }, { tot: 30, prijs: 5.5 }, { tot: Infinity, prijs: 5 }], primerPerM: 0.5, meterPerKoker: 8, koker: 12.5 }
+    };
+    var SOORT = {
+      'douche of bad': { type: 'siliconen', product: 'S100 — schimmelwerende sanitairkit', min: 2, max: 40, start: 8, minimum: 150, hint: '', lastig: 'Veel hoeken, nissen of krap (douchecabine, ombouw)' },
+      'keuken': { type: 'siliconen', product: 'S100 — schimmelwerende sanitairkit', min: 2, max: 16, start: 8, minimum: 125, hint: 'Keukens doorgaans 6 tot 12 m (aanrecht en spatwand).', lastig: 'Veel hoeken of slecht bereikbaar' },
+      'beglazing': { type: 'beglazing', product: 'neutrale beglazingskit', min: 2, max: 50, start: 12, minimum: 125, hint: 'Per raam ongeveer 4 tot 5 m, een hele woning tot zo\'n 46 m.', lastig: 'Werken op hoogte (bovenramen, ladder)' },
+      'stucnaden': { type: 'acryl', product: 'overschilderbare acrylaatkit', min: 3, max: 120, start: 20, minimum: 100, hint: 'Plinten en plafondnaden lopen snel op: een hele woning is al gauw 60 tot 100 m.', lastig: 'Werken op hoogte (trapgat, plafond boven 3 m)' },
+      'vloer': { type: 'vloer', product: 'S125 — elastische vloerkit', min: 3, max: 100, start: 25, minimum: 100, hint: 'Woonkamer 25 tot 40 m langs de plinten, trap ongeveer 20 tot 30 m.', lastig: 'Trap of veel korte stukken' }
+    };
+    var q = function (s) { return calc.querySelector(s); };
+    var soort = q('#soort'), meters = q('#meters'), oudekit = q('#oudekit'), lastig = q('#lastig'), spoed = q('#spoed'), breedN = q('#breed'), drain = q('#drain'), goot = q('#goot');
+    var fmt = function (n) { return n.toLocaleString('nl-NL'); };
+    var meer = function (v) { return Math.round(v * (1 + T.opslagPct / 100) * (1 + T.btw) / 5) * 5; };
+    calc.querySelectorAll('[data-prijs]').forEach(function (el) { el.textContent = '+ ca. € ' + meer(T[el.getAttribute('data-prijs')]); });
+    function staffel(m, t) {
+      if (!Array.isArray(t)) return t * m;
+      var tot = 0, vor = 0;
+      t.forEach(function (s) { var g = Math.min(m, s.tot); if (g > vor) tot += (g - vor) * s.prijs; vor = Math.max(vor, g); });
+      return tot;
+    }
+    function huidig() { return SOORT[soort.value] || SOORT['douche of bad']; }
+    function kiesSoort() {
+      var c = huidig();
+      meters.min = c.min; meters.max = c.max; meters.value = c.start;
+      q('[data-min]').textContent = c.min + ' m'; q('[data-max]').textContent = c.max + ' m';
+      q('[data-hint]').textContent = c.hint; q('[data-lastig]').textContent = c.lastig;
+      var bad = soort.value === 'douche of bad';
+      q('[data-opt=drain]').hidden = !bad; q('[data-opt=goot]').hidden = !bad;
+      if (!bad) { drain.checked = false; goot.checked = false; }
+      var nsOpt = q('[data-opt=ns]');
+      if (nsOpt) { var sil = c.type === 'siliconen'; nsOpt.hidden = !sil; if (!sil && q('#natuursteen')) q('#natuursteen').checked = false; }
+      oudekit.checked = c.type === 'siliconen' || c.type === 'beglazing';
+      reken();
+    }
+    function reken() {
+      var m = Number(meters.value), c = huidig(), K = T[c.type];
+      var kokers = Math.max(1, Math.ceil(m * (breedN.checked ? T.breedKokerFactor : 1) / K.meterPerKoker));
+      var materiaal = kokers * K.koker;
+      var oudePerM = K.oudeKitPerM != null ? K.oudeKitPerM : T.oudeKitPerM;
+      var arbeid = K.reinigenPerM * m + staffel(m, K.kitPerM) + (oudekit.checked ? staffel(m, oudePerM) : 0);
+      if (lastig.checked) arbeid *= 1 + T.lastigPct / 100;
+      if (breedN.checked) { arbeid *= 1 + T.breedPct / 100; arbeid += T.breedRugPerM * m; }
+      if (c.type === 'vloer') arbeid += K.primerPerM * m;
+      var sub = arbeid + materiaal + T.voorrijkosten;
+      if (drain.checked) sub += oudekit.checked ? T.drainVast : T.drainNieuw;
+      if (goot.checked) sub += oudekit.checked ? T.gootVast : T.gootNieuw;
+      if (spoed.checked) sub += T.spoedVast;
+      var incl = sub * (1 + T.opslagPct / 100) * (1 + T.btw);
+      if (incl < c.minimum) incl = c.minimum;
+      incl = Math.round(incl / 5) * 5;
+      var ns = q('#natuursteen') && q('#natuursteen').checked;
+      var product = ns ? 'neutrale kit voor natuursteen en RVS' : (c.product || '');
+      var pr = q('[data-product]'); if (pr) pr.textContent = product;
+      q('[data-m]').textContent = fmt(m) + ' m';
+      q('[data-incl]').textContent = '€ ' + fmt(incl);
+      var extra = [];
+      if (oudekit.checked) extra.push('oude kit eruit');
+      if (lastig.checked) extra.push(c.lastig.toLowerCase());
+      if (breedN.checked) extra.push('brede naden');
+      if (drain.checked) extra.push('RVS put');
+      if (goot.checked) extra.push('douchegoot');
+      if (spoed.checked) extra.push('spoed');
+      var kleurSel = q('#kleur');
+      if (kleurSel && kleurSel.value !== 'standaard wit') extra.push('kleur: ' + kleurSel.value);
+      var tekst = ['Hoi Dennis, ik wil graag een vaste prijs voor kitwerk.', '', 'Via de rekenhulp:', '• Soort: ' + soort.options[soort.selectedIndex].text, '• Product: ' + product, '• Meters: ' + fmt(m) + ' m']
+        .concat(extra.length ? ['• Extra: ' + extra.join(', ')] : []).concat(['• Richtprijs: € ' + fmt(incl) + ' incl. btw', '', 'Foto\'s stuur ik hierna.']).join('\n');
+      q('[data-wa]').href = 'https://wa.me/31639784959?text=' + encodeURIComponent(tekst);
+    }
+    soort.addEventListener('change', kiesSoort);
+    calc.querySelectorAll('input, #kleur').forEach(function (el) { el.addEventListener('input', reken); el.addEventListener('change', reken); });
+    var hash = (location.hash || '').replace('#', '');
+    var vanHash = { badkamer: 'douche of bad', keuken: 'keuken', beglazing: 'beglazing', vloer: 'vloer' }[hash];
+    if (vanHash) soort.value = vanHash;
+    kiesSoort();
+  }
+})();
+
+
+/* weetjes-lampje: wint vertrouwen, wijst naar de planner */
+(function () {
+  var d = document;
+  if (!d.body.classList.contains('met-lampje')) return;
+  var WEETJES = [
+    'Sanitairkit heeft zo\u2019n 24 uur nodig om uit te harden. De douche gebruik je dus pas de volgende dag.',
+    'Schimmel onder oude kit komt terug als je eroverheen kit. Daarom haal ik oude kit volledig weg en ontvet ik de naad.',
+    'Kit hoort aan twee kanten te hechten, niet aan drie. Daarom gaat er in een diepe naad eerst rugvulling.',
+    'Siliconenkit is niet overschilderbaar. Waar verf overheen komt, hoort acrylaat of een hybride kit.',
+    'Een badrand kit ik met het bad vol water. Zo scheurt de naad niet als het bad later vol staat.',
+    'Goed aangebrachte sanitairkit gaat bij normaal gebruik en ventilatie 5 tot 10 jaar mee.',
+    'Wist je dat een complete badkamer al gauw 25 tot 30 meter kitnaad heeft? Douchehoek, bad, wastafel, toilet en de vloerranden tellen snel op.'
+  ];
+  var i = Math.floor(Math.random() * WEETJES.length);
+  var el = d.createElement('div');
+  el.className = 'lampje';
+  el.innerHTML = '<button class="lamp-knop" type="button" aria-expanded="false" aria-label="Weetje over kitwerk">' +
+    '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5a6.5 6.5 0 0 0-3.8 11.8c.7.55 1.1 1.2 1.2 2h5.2c.1-.8.5-1.45 1.2-2A6.5 6.5 0 0 0 12 2.5Z"/><path class="voet" d="M9.8 19h4.4M10.6 21.3h2.8"/></svg></button>' +
+    '<div class="lamp-kaart" hidden><button class="lamp-x" type="button" aria-label="Sluiten">&times;</button>' +
+    '<span class="lamp-label">Weetje</span><p class="lamp-tekst"></p>' +
+    '<div class="lamp-acties"><button class="lamp-volgende" type="button">Nog een weetje</button>' +
+    '<a class="btn btn-goud lamp-plan" href="/plan">Plan direct een dagdeel</a></div></div>';
+  d.body.appendChild(el);
+  var knop = el.querySelector('.lamp-knop'), kaart = el.querySelector('.lamp-kaart'), tekst = el.querySelector('.lamp-tekst');
+  function toon() { tekst.textContent = WEETJES[i % WEETJES.length]; }
+  toon();
+  function zet(open) {
+    kaart.hidden = !open;
+    knop.setAttribute('aria-expanded', open ? 'true' : 'false');
+    el.classList.toggle('open', open);
+  }
+  knop.addEventListener('click', function () { zet(kaart.hidden); });
+  el.querySelector('.lamp-x').addEventListener('click', function () { zet(false); });
+  el.querySelector('.lamp-volgende').addEventListener('click', function () { i++; toon(); });
+  d.addEventListener('keydown', function (e) { if (e.key === 'Escape') zet(false); });
+  d.addEventListener('click', function (e) { if (!el.contains(e.target)) zet(false); });
+  // verschijnt na een stukje scrollen
+  var w = window, rees = false;
+  function stand() { el.classList.toggle('toon', w.scrollY > w.innerHeight * 0.35); rees = false; }
+  w.addEventListener('scroll', function () { if (!rees) { rees = true; requestAnimationFrame(stand); } }, { passive: true });
+  stand();
+})();
+
+
+/* zwevende kleurenkaart: S100-waaier, of neutrale kit bij natuursteen/RVS */
+(function () {
+  var d = document;
+  var triggers = d.querySelectorAll('[data-kleurkaart]');
+  if (!triggers.length) return;
+  var GLANS = [
+    ['Transparant','C00','trans'],['Wit','C01','#F4F3EE'],['Sneeuwwit','C116','#FAFAF7'],['Voegwit','C69','#F0EEE6'],
+    ['Oudwit','C51','#EDE8DB'],['Grijswit','C70','#E6E4DC'],['Jasmijn','C08','#E9E3D0'],['Pergamon','C84','#E5DCCD'],
+    ['Natura','C55','#E0D6C2'],['Vanillebeige','C1107','#E7DCBE'],['Melba','C1169','#E3D2B8'],['Bahamabeige','C10','#D9C9AC'],
+    ['Strandbeige','C1106','#D5C3A4'],['Zandbeige','C6672','#CFBD9E'],['Sahara','C103','#C9B48D'],['Bali','C21','#D9CFC0'],
+    ['Anemoon','C22','#D8CCC4'],['Bermuda','C25','#CBD3CE'],['Mint','C40','#BFD2C4'],['Mosgroen','C11','#7E8A6A'],
+    ['Curry','C19','#C9A24B'],['Caramel','C09','#B98A54'],['Cotto','C75','#B06E4A'],['Vuurrood','C35','#B33A2B'],
+    ['Robijnrood','C59','#8E2F38'],['Roodbeige','C82','#C9A38C'],['Roodbruin','C7116','#7D4A38'],['Kastanje','C1082','#6E4530'],
+    ['Reebruin','C07','#8A6A4F'],['Middenbruin','C15','#7C5B40'],['Amandelbruin','C1104','#A98F72'],['Tabaksbruin','C1167','#6B4F3A'],
+    ['Intensiefbruin','C7117','#5A3E2B'],['Bruin','C05','#6B4B35'],['Umbra','C60','#5E4A38'],['Fango','C6777','#9A9184'],
+    ['Vulkaanzand','C6776','#8F887C'],['Chinchilla','C45','#B4ACA0'],['Manhattan','C43','#BDB5A6'],['Nevel','C230','#C6C2B6'],
+    ['Bleekgrijs','C86','#CFCDC4'],['Lichtgrijs','C38','#C9C9C5'],['Lichtgrijs 21','C501','#C4C6C3'],['Zilvergrijs','C94','#C5C7C7'],
+    ['Zandgrijs 18','C2044','#BEBCB2'],['Distelgrijs','C81','#AFADA6'],['Agaatgrijs','C62','#B2B0AB'],['Platinagrijs','C52','#AEB0AF'],
+    ['Morgengrijs','C961','#A5A7A6'],['Grijs','C02','#9C9C98'],['Grijs 15','C776','#949692'],['Steengrijs','C79','#8E908C'],
+    ['Voeggrijs','C71','#8A8C88'],['Flanelgrijs','C72','#8C8880'],['Betongrijs','C56','#7E8280'],['Cementgrijs','C706','#87898A'],
+    ['Sanitairgrijs','C18','#B7BCBA'],['Alu','C14','#A8ACAE'],['Flashgrijs','C787','#75797B'],['Asfaltgrijs','C808','#6A6D6C'],
+    ['Lichtgrafiet','C1168','#5F6264'],['Basalt','C1105','#5A5D5F'],['Oudgrijs','C1170','#6E6F6B'],['Grijsrood','C1010','#8A7C78'],
+    ['Crocusblauw','C753','#8A96A8'],['Sorrentoblauw','C42','#5E7A96'],['Antraciet','C67','#43464A'],['Fluweelzwart','C5176','#2B2B2C'],
+    ['Zwart','C04','#1F1F1F']
+  ];
+  var MAT = [
+    ['Mat wit','C8687','#F2F1EC'],['Mat zilvergrijs','C8678','#C3C5C5'],['Mat sanitairgrijs','C8681','#B5BAB8'],
+    ['Mat grijs','C8680','#9A9A96'],['Mat cementgrijs 31','C8682','#85878A'],['Mat manhattan','C8679','#BBB3A4'],
+    ['Mat pergamon','C8684','#E3DACB'],['Mat bahamabeige','C8685','#D7C7AA'],['Mat caramel','C8686','#B78852'],['Mat antraciet','C8683','#414448']
+  ];
+  var NS = [
+    ['Transparant','C00','trans'],['Bahamabeige','C10','#D9C9AC'],['Sandsteenbeige','C1110','#D2BF9E'],['Sunset','C26','#C98E5E'],
+    ['Roodbeige','C82','#C9A38C'],['Bruin','C05','#6B4B35'],['Donkergroen','C37','#3E5A46'],['Adriablauw','C990','#4A6A86'],
+    ['Manhattan','C43','#BDB5A6'],['Chinchilla','C45','#B4ACA0'],['Perlgrijs','C80','#C2C2BE'],['Voeggrijs','C71','#8A8C88'],
+    ['Flashgrijs','C787','#75797B'],['Betongrijs','C56','#7E8280'],['Antracietgrijs','C137','#4A4D50'],['Antraciet','C67','#43464A'],
+    ['Edelstaal','C197','#9FA4A7'],['Voeggrijs structuur','C110','#8A8C88'],['Distelgrijs structuur','C111','#AFADA6'],
+    ['Mat jasmijn','C6117','#E7E1CE'],['Mat bahamabeige','C6115','#D7C7AA'],['Mat betongrijs','C6113','#7C807E'],
+    ['Mat antracietgrijs','C6116','#45484C'],['Mat zwart','C6114','#222']
+  ];
+  function rij(lijst) {
+    return lijst.map(function (k) {
+      return '<span><i ' + (k[2] === 'trans' ? 'class="kk-trans"' : 'style="background:' + k[2] + '"') + '></i>' + k[0] + '<em>' + k[1] + '</em></span>';
+    }).join('');
+  }
+  var m = d.createElement('div');
+  m.className = 'kkm';
+  m.innerHTML = '<div class="kkm-achter"></div><div class="kkm-kaart" role="dialog" aria-label="Kleurenkaart kitwerk">' +
+    '<button class="kkm-x" type="button" aria-label="Sluiten">&times;</button>' +
+    '<div id="kkmStandaard"><span class="kkm-label">Kleurenkaart \u00b7 ruim 90 kleuren leverbaar</span>' +
+    '<h3>Kit in de kleur van je tegel of blad.</h3>' +
+    '<div class="kkm-rij">' + rij(GLANS) + '</div>' +
+    '<p class="kkm-groep">Matte kleuren</p><div class="kkm-rij">' + rij(MAT) + '</div></div>' +
+    '<div id="kkmNS" hidden><span class="kkm-label">Kleurenkaart \u00b7 neutrale kit</span>' +
+    '<h3>Kleuren voor natuursteen en RVS.</h3>' +
+    '<p class="kkm-noot" style="margin-top:0">Op natuursteen en RVS gebruik ik neutrale kit die de ondergrond niet aantast. Dit is een greep uit dat programma \u2014 er zijn zo\u2019n 50 kleuren leverbaar, ook mat en met steenstructuur.</p>' +
+    '<div class="kkm-rij">' + rij(NS) + '</div></div>' +
+    '<p class="kkm-noot">Schermkleuren zijn een indicatie \u2014 de echte kitkleur kan iets afwijken. Wit, zilvergrijs en transparant heb ik altijd bij me; andere kleuren bestel ik vooraf (kleine meerprijs). De originele waaier neem ik mee op de werkdag.</p>' +
+    '<a class="btn btn-goud btn-wa" data-wa href="https://wa.me/31639784959?text=' + encodeURIComponent('Hoi, ik wil kitwerk in een kleur. Mijn voorkeur: ') + '" target="_blank" rel="noopener">App je kleur door</a>' +
+    '</div>';
+  d.body.appendChild(m);
+  function dicht() { m.classList.remove('open'); d.body.style.overflow = ''; }
+  function open_() {
+    var ns = (d.getElementById('natuursteen') && d.getElementById('natuursteen').checked) ||
+             (d.getElementById('drain') && d.getElementById('drain').checked);
+    d.getElementById('kkmStandaard').hidden = !!ns;
+    d.getElementById('kkmNS').hidden = !ns;
+    m.classList.add('open'); d.body.style.overflow = 'hidden';
+  }
+  m.querySelector('.kkm-achter').addEventListener('click', dicht);
+  m.querySelector('.kkm-x').addEventListener('click', dicht);
+  d.addEventListener('keydown', function (e) { if (e.key === 'Escape') dicht(); });
+  Array.prototype.forEach.call(triggers, function (t) {
+    t.addEventListener('click', function (e) { e.preventDefault(); open_(); });
+  });
 })();

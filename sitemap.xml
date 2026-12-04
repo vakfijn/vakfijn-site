@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.vakfijn-afwerking.nl/</loc><lastmod>2026-10-15</lastmod><priority>1.0</priority></url>
-  <url><loc>https://www.vakfijn-afwerking.nl/kitwerk</loc><lastmod>2026-10-15</lastmod><priority>0.9</priority></url>
+  <url><loc>https://www.vakfijn-afwerking.nl/</loc><lastmod>2026-12-04</lastmod><priority>1.0</priority></url>
+  <url><loc>https://www.vakfijn-afwerking.nl/kitwerk</loc><lastmod>2026-12-04</lastmod><priority>0.9</priority></url>
   <url><loc>https://www.vakfijn-afwerking.nl/speciaal-kitwerk</loc><lastmod>2026-10-15</lastmod><priority>0.8</priority></url>
   <url><loc>https://www.vakfijn-afwerking.nl/schilderwerk</loc><lastmod>2026-10-14</lastmod><priority>0.9</priority></url>
   <url><loc>https://www.vakfijn-afwerking.nl/timmerwerk</loc><lastmod>2026-10-08</lastmod><priority>0.9</priority></url>
@@ -10,6 +10,9 @@
   <url><loc>https://www.vakfijn-afwerking.nl/faq</loc><lastmod>2026-10-15</lastmod><priority>0.6</priority></url>
   <url><loc>https://www.vakfijn-afwerking.nl/algemene-voorwaarden</loc><lastmod>2026-10-08</lastmod><priority>0.2</priority></url>
   <url><loc>https://www.vakfijn-afwerking.nl/privacyverklaring</loc><lastmod>2026-10-08</lastmod><priority>0.2</priority></url>
+<url><loc>https://www.vakfijn-afwerking.nl/contact</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
+<url><loc>https://www.vakfijn-afwerking.nl/kitcheck</loc><lastmod>2026-12-04</lastmod><priority>0.7</priority></url>
+<url><loc>https://www.vakfijn-afwerking.nl/kitter-betuwe</loc></url>
 <url><loc>https://www.vakfijn-afwerking.nl/kitter-nijmegen</loc></url>
 <url><loc>https://www.vakfijn-afwerking.nl/kitter-arnhem</loc></url>
 </urlset>
