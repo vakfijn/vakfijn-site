@@ -491,7 +491,7 @@ body{animation:bodyIn .3s ease both}
 
 /* ===== proef: fotostrook ===== */
 .strook{background:var(--ant);padding:0 0 34px;overflow:hidden}
-.strook-rij{display:flex;gap:14px;width:max-content;animation:loop 60s linear infinite;will-change:transform}
+.strook-rij{display:flex;gap:14px;width:max-content;animation:loop 95s linear infinite;will-change:transform}
 .strook:hover .strook-rij{animation-play-state:paused}
 .strook figure{margin:0;position:relative;height:clamp(200px,24vw,300px);border-radius:10px;overflow:hidden;flex:none}
 .strook img{height:100%;width:auto;object-fit:cover;display:block}
@@ -787,7 +787,7 @@ body.kaart-pagina{min-height:100svh;background:#242220;color:var(--zand)}
 
 /* werkgebied: tekst en radar op een lijn, radar groter */
 .wg-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(28px,5vw,70px);align-items:center}
-.wg-grid .kaart-licht{max-width:480px;justify-self:center;margin:0}
+.wg-grid .kaart-licht{max-width:560px;justify-self:center;margin:0}
 @media(max-width:900px){.wg-grid{grid-template-columns:minmax(0,1fr)}.wg-grid .kaart-licht{max-width:520px;margin:0 auto}}
 
 /* feitenbalk als drie stats */
