@@ -1023,9 +1023,12 @@ h2{font-size:clamp(26px,7vw,32px)}
 .fs-ico{width:26px;height:26px}
 /* usp-balk kitwerk: compact 2x2 blok */
 .reviewbar .wrap.feitenstat-4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-.feitenstat-4>span{justify-content:flex-start;padding:12px 10px;gap:8px;border-left:0;border-top:0}
-.feitenstat-4>span:nth-child(even){border-left:1px solid var(--lijn)}
-.feitenstat-4>span:nth-child(n+3){border-top:1px solid var(--lijn)}
+.feitenstat-4>span,.feitenstat-4>a,.reviewbar .feiten3.feitenstat-4>a{justify-content:flex-start;padding:12px 10px;gap:4px 8px;border-left:0;border-top:0;flex-wrap:wrap;min-width:0}
+.feitenstat-4>*:nth-child(even){border-left:1px solid var(--lijn)}
+.feitenstat-4>*:nth-child(n+3){border-top:1px solid var(--lijn)}
+.feitenstat-4 .fs-ster{font-size:13px;letter-spacing:1.5px;width:100%}
+.feitenstat-4 .fs-tekst{min-width:0}
+.feitenstat-4 small{white-space:normal}
 .feitenstat-4 b{font-size:14.5px}
 .feitenstat-4 small{font-size:11.5px}
 .feitenstat-4 .fs-ico{width:20px;height:20px}
