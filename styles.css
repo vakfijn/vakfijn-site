@@ -787,7 +787,7 @@ body.kaart-pagina{min-height:100svh;background:#242220;color:var(--zand)}
 
 /* werkgebied: tekst en radar op een lijn, radar groter */
 .wg-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6.5fr);gap:clamp(28px,4vw,60px);align-items:center}
-.wg-grid .kaart-licht{width:100%;max-width:660px;margin:0 auto}
+.wg-grid .kaart-licht{width:100%;max-width:540px;margin:0 auto}
 @media(max-width:900px){.wg-grid{grid-template-columns:minmax(0,1fr)}.wg-grid .kaart-licht{max-width:520px;margin:0 auto}}
 
 /* feitenbalk als drie stats */
